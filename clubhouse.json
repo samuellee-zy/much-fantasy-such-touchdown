@@ -1,0 +1,292 @@
+{
+  "leagueId": "1389372443671420928",
+  "season": "2026",
+  "week": 13,
+  "checkedAt": "2026-12-08T10:43:04.758Z",
+  "champions": [
+    {
+      "season": "2025",
+      "leagueId": "1267418525778063360",
+      "week": 17,
+      "winner": {
+        "id": 3,
+        "name": "rngbot1",
+        "manager": "rngbot1",
+        "avatar": "7572250c2fb084c434fed0e82229e183"
+      },
+      "runnerUp": {
+        "id": 9,
+        "name": "PUKA PUKA",
+        "manager": "johnlawt",
+        "avatar": null
+      },
+      "winnerScore": 15150,
+      "runnerUpScore": 14330,
+      "starters": [
+        {
+          "id": "6904",
+          "name": "Jalen Hurts",
+          "slot": "QB",
+          "score": 1090
+        },
+        {
+          "id": "9226",
+          "name": "De'Von Achane",
+          "slot": "RB",
+          "score": 1420
+        },
+        {
+          "id": "9509",
+          "name": "Bijan Robinson",
+          "slot": "RB",
+          "score": 3990
+        },
+        {
+          "id": "2216",
+          "name": "Mike Evans",
+          "slot": "WR",
+          "score": 1210
+        },
+        {
+          "id": "9997",
+          "name": "Zay Flowers",
+          "slot": "WR",
+          "score": 1300
+        },
+        {
+          "id": "8110",
+          "name": "Jake Ferguson",
+          "slot": "TE",
+          "score": 760
+        },
+        {
+          "id": "9754",
+          "name": "Quentin Johnston",
+          "slot": "FLEX",
+          "score": 1480
+        },
+        {
+          "id": "11533",
+          "name": "Brandon Aubrey",
+          "slot": "K",
+          "score": 1600
+        },
+        {
+          "id": "MIN",
+          "name": "MIN defense",
+          "slot": "DEF",
+          "score": 2300
+        }
+      ],
+      "bench": [
+        {
+          "id": "9753",
+          "name": "Zach Charbonnet",
+          "slot": "BN",
+          "score": 2620
+        },
+        {
+          "id": "4892",
+          "name": "Baker Mayfield",
+          "slot": "BN",
+          "score": 2144
+        },
+        {
+          "id": "12493",
+          "name": "Oronde Gadsden",
+          "slot": "BN",
+          "score": 1220
+        },
+        {
+          "id": "7588",
+          "name": "Javonte Williams",
+          "slot": "BN",
+          "score": 1140
+        },
+        {
+          "id": "10229",
+          "name": "Rashee Rice",
+          "slot": "BN",
+          "score": 0
+        }
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "id": "1435414034823254016",
+      "date": "2026-12-06T21:18:03.907Z",
+      "kind": "Drop",
+      "bid": null,
+      "lines": [
+        [
+          2,
+          [
+            "Dropped Sam Roush"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1435165327536173056",
+      "date": "2026-12-06T04:49:47.468Z",
+      "kind": "Free-agent signing",
+      "bid": null,
+      "lines": [
+        [
+          5,
+          [
+            "Added Khalil Shakir"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1435165120169783296",
+      "date": "2026-12-06T04:48:58.028Z",
+      "kind": "Drop",
+      "bid": null,
+      "lines": [
+        [
+          5,
+          [
+            "Dropped Chimere Dike"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1434458178740834304",
+      "date": "2026-12-04T05:59:50.058Z",
+      "kind": "Free-agent signing",
+      "bid": null,
+      "lines": [
+        [
+          5,
+          [
+            "Added Jordan Mason",
+            "Dropped Corey Kiner"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1434456456849022976",
+      "date": "2026-12-04T05:52:59.527Z",
+      "kind": "Free-agent signing",
+      "bid": null,
+      "lines": [
+        [
+          5,
+          [
+            "Added Chimere Dike",
+            "Dropped Malik Washington"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1433996689600970752",
+      "date": "2026-12-03T08:03:28.741Z",
+      "kind": "Waiver claim",
+      "bid": 7,
+      "lines": [
+        [
+          6,
+          [
+            "Added Davante Adams",
+            "Dropped Josh Downs"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1433768976772521984",
+      "date": "2026-12-03T08:03:28.741Z",
+      "kind": "Waiver claim",
+      "bid": 8,
+      "lines": [
+        [
+          2,
+          [
+            "Added Sam Roush"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1433662786826678272",
+      "date": "2026-12-03T08:03:28.741Z",
+      "kind": "Waiver claim",
+      "bid": 23,
+      "lines": [
+        [
+          8,
+          [
+            "Added Tyler Allgeier",
+            "Dropped Konata Mumpfield"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1433377751506644992",
+      "date": "2026-12-03T08:03:28.741Z",
+      "kind": "Waiver claim",
+      "bid": 7,
+      "lines": [
+        [
+          4,
+          [
+            "Added GB defense",
+            "Dropped NYG defense"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1433228281691250688",
+      "date": "2026-12-03T08:03:28.741Z",
+      "kind": "Waiver claim",
+      "bid": 20,
+      "lines": [
+        [
+          7,
+          [
+            "Added Cam Ward",
+            "Dropped Tyler Shough"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1433227912173060096",
+      "date": "2026-12-03T08:03:28.741Z",
+      "kind": "Waiver claim",
+      "bid": 0,
+      "lines": [
+        [
+          7,
+          [
+            "Added Chris Boswell",
+            "Dropped Denzel Boston"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1433768451331072000",
+      "date": "2026-12-02T08:19:06.228Z",
+      "kind": "Drop",
+      "bid": null,
+      "lines": [
+        [
+          2,
+          [
+            "Dropped Antonio Williams"
+          ]
+        ]
+      ]
+    }
+  ]
+}

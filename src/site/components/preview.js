@@ -61,7 +61,17 @@ function scouting(g, f, article) {
 function ballot(g, f) {
   return `<div class="ballot" data-pick="${fixtureKey(g)}" hidden><strong>Your pick</strong>${g.ids.map((id) => `<button type="button" data-choice="${id}" aria-pressed="false">${esc(f.teams[id].name)}</button>`).join("")}<span role="status" class="pick-status"></span></div>`;
 }
-export function previewSection(f, research) {
+function fixtureNotes(g, notes) {
+  const players = g.lineups.flatMap((side) => side.players);
+  return notes
+    .map((note) => {
+      const affected = players.filter((p) => note.playerIds.includes(p.id));
+      if (!affected.length) return "";
+      return `<aside class="scout-report fixture-note"><b>Kickoff update</b><p>${esc(note.text)} Listed in this matchup: ${affected.map((p) => esc(p.name)).join(", ")}.</p><a href="${esc(note.url)}">${esc(note.source)} · ${esc(note.date)}</a></aside>`;
+    })
+    .join("");
+}
+export function previewSection(f, research, notes = []) {
   if (f.final)
     return `<section id="next" class="preview"><span class="eyebrow">Season finale</span><h2>The final whistle</h2><p>${f.champion ? esc(f.champion) + " finishes the season as league champion." : "The final slate is complete."}</p></section>`;
   return `<section id="next" class="preview"><div class="section-heading"><div><span class="eyebrow">Week ${f.week + 1} preview</span><h2>The week ahead</h2></div></div><p class="preview-intro">Players to watch from the lineups on Sleeper. Recent scoring uses the three completed league weeks before this slate.<span data-enable-js hidden> Tap a team to make your pick in this browser.</span></p>
@@ -70,7 +80,7 @@ export function previewSection(f, research) {
       ? f.upcoming
           .map((g, i) => {
             const [a, b] = g.ids.map((id) => f.teams[id]);
-            return `<article id="fixture-${fixtureKey(g)}" data-teams="${g.ids.join(" ")}" class="fixture ${i === 0 ? "featured" : ""}">${i === 0 ? '<span class="eyebrow">Game to watch</span>' : ""}<h3>${identity(a)} <span>vs.</span> ${identity(b)}</h3><p>${esc(previewHook(g, a, b, i === 0, f))}</p>${scouting(g, f, research?.articles?.[fixtureKey(g)])}${ballot(g, f)}</article>`;
+            return `<article id="fixture-${fixtureKey(g)}" data-teams="${g.ids.join(" ")}" class="fixture ${i === 0 ? "featured" : ""}">${i === 0 ? '<span class="eyebrow">Game to watch</span>' : ""}<h3>${identity(a)} <span>vs.</span> ${identity(b)}</h3><p>${esc(previewHook(g, a, b, i === 0, f))}</p>${fixtureNotes(g, notes)}${scouting(g, f, research?.articles?.[fixtureKey(g)])}${ballot(g, f)}</article>`;
           })
           .join("")
       : "<p>Sleeper has yet to assign the next pairings.</p>"
