@@ -306,11 +306,13 @@ h2 {
   justify-content: space-between;
   align-items: center;
   color: var(--muted);
-  font-size: 0.73rem;
+  font-size: 0.8125rem;
   margin-bottom: 12px;
   gap: 10px;
 }
-.match-meta span:first-child {
+.match-meta h3 {
+  font: inherit;
+  letter-spacing: inherit;
   color: var(--green);
 }
 .scoreboard {
@@ -767,7 +769,7 @@ footer a {
 }
 .pos {
   font-weight: 700;
-  font-size: 0.73rem;
+  font-size: 0.8125rem;
   text-align: center;
   min-width: 35px;
   padding: 2px 4px;
@@ -887,9 +889,6 @@ summary:focus-visible {
   background: #123e31;
   color: #fffbed;
   position: relative;
-  border-top: 5px solid #d6e980;
-  box-shadow: inset 0 -2px 0 #082b21;
-  border-radius: 4px;
   isolation: isolate;
 }
 .lab-cap {

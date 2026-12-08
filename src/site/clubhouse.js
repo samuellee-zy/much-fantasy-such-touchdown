@@ -20,7 +20,7 @@ function table(headings, body, caption) {
 
 function cutoff(f) {
   const teams = f.standings.slice(Math.max(0, f.cutoff - 3), f.cutoff + 2);
-  return `<aside class="cutoff"><p class="club-kicker">Through Week ${f.week}</p><h2>Playoff cutoff</h2>${table(["Rank", "Team", "W–L", "PF"], teams.map((t) => `<tr${t.rank === f.cutoff ? ' class="cut-line"' : ""}><td>${t.rank}</td><th scope="row">${teamLink(t)}</th><td>${record(t)}</td><td>${points(t.pf)}</td></tr>`).join(""), "Standings around the final playoff place")}<p>Top ${f.cutoff} qualify. PF = points for.</p><div class="cut-links"><a href="./season.html#race">Full standings →</a><a href="./guide.html#tiebreaks">Tiebreak rule →</a></div></aside>`;
+  return `<aside class="cutoff"><h2>Playoff cutoff</h2><p>Standings through Week ${f.week}</p>${table(["Rank", "Team", "W–L", "PF"], teams.map((t) => `<tr${t.rank === f.cutoff ? ' class="cut-line"' : ""}><td>${t.rank}</td><th scope="row">${teamLink(t)}</th><td>${record(t)}</td><td>${points(t.pf)}</td></tr>`).join(""), "Standings around the final playoff place")}<p>Top ${f.cutoff} qualify. PF = points for.</p><div class="cut-links"><a href="./season.html#race">Full standings →</a><a href="./guide.html#tiebreaks">Tiebreak rule →</a></div></aside>`;
 }
 
 function raceLead(f, league) {
@@ -50,7 +50,7 @@ function raceLead(f, league) {
       ? `${esc(inside.name)} and ${esc(outside.name)} enter ${setting} at ${record(inside)}. ${esc(inside.name)} holds the ${ordinal(f.cutoff)} and final playoff spot by ${points(inside.pf - outside.pf)} points for.`
       : `${esc(inside.name)} holds the last of ${f.cutoff} playoff spots. ${esc(outside.name)} is first in line below the cut.`;
   }
-  return `<section class="race-lead"><div class="race-copy"><p class="club-kicker">Week ${f.week + 1} · Featured matchup</p><h1>${bubble && finalWeek ? "One spot on the line." : headline}</h1><p>${stakes}</p></div><div class="match-poster"><img src="./assets/rivalry.webp" width="1200" height="800" alt="" fetchpriority="high"><div class="poster-teams">${pair.map((t) => `<div>${avatar(t)}<div><a href="./post.html#manager-${t.id}">${esc(t.name)}</a><small>${ordinal(t.rank)} place · ${record(t)}</small></div></div>`).join('<span class="vs">vs</span>')}</div></div></section>`;
+  return `<section class="race-lead"><div class="race-copy"><h1>${bubble && finalWeek ? "One spot on the line." : headline}</h1><p>${stakes}</p></div><div class="match-poster"><img src="./assets/rivalry.webp" width="1200" height="800" alt="" fetchpriority="high"><div class="poster-teams">${pair.map((t) => `<div>${avatar(t)}<div><a href="./post.html#manager-${t.id}">${esc(t.name)}</a><small>${ordinal(t.rank)} place · ${record(t)}</small></div></div>`).join('<span class="vs">vs</span>')}</div></div></section>`;
 }
 
 function playoffLead(f, bracket, data) {
@@ -71,7 +71,7 @@ function playoffLead(f, bracket, data) {
 }
 
 function slate(f) {
-  return `<section class="slate"><div class="club-heading"><p class="club-kicker">Week ${f.week + 1}</p><h2>On the schedule</h2></div>${
+  return `<section class="slate"><div class="club-heading"><h2>Week ${f.week + 1} schedule</h2></div>${
     f.upcoming.length
       ? `<ul>${[...f.upcoming]
           .sort((a, b) => a.id - b.id)
@@ -94,7 +94,7 @@ function moves(data, teams) {
     (move) =>
       `<li><div class="move-date">${dateLabel(move.date.slice(0, 10))}</div><div><strong>${esc(move.kind)}${move.bid != null ? " · $" + esc(move.bid) : ""}</strong>${move.lines.map(([id, details]) => `<p>${teamLink(teams[id])} · ${details.map(esc).join(" · ")}</p>`).join("")}</div></li>`,
   );
-  return `<section class="moves"><div class="club-heading"><p class="club-kicker">Transaction wire</p><h2>Recent Moves</h2></div>${items.length ? `<ul>${items.slice(0, 4).join("")}</ul>${items.length > 4 ? `<details><summary>More recent moves (${items.length - 4})</summary><ul>${items.slice(4).join("")}</ul></details>` : ""}` : "<p>No completed moves in the latest transaction weeks.</p>"}</section>`;
+  return `<section class="moves"><div class="club-heading"><h2>Recent Moves</h2></div>${items.length ? `<ul>${items.slice(0, 4).join("")}</ul>${items.length > 4 ? `<details><summary>More recent moves (${items.length - 4})</summary><ul>${items.slice(4).join("")}</ul></details>` : ""}` : "<p>No completed moves in the latest transaction weeks.</p>"}</section>`;
 }
 
 export function renderClubhouse(f, issue, snapshot, data) {
@@ -107,7 +107,7 @@ export function renderClubhouse(f, issue, snapshot, data) {
     playoff
       ? "The league playoff bracket and championship results."
       : "The playoff cutoff, upcoming slate and latest roster moves.",
-    `<div class="club-dateline"><span>${esc(f.season)} season · League clubhouse</span>${directory}</div><div class="lead-grid">${playoff ? playoffLead(f, snapshot.bracket, data) : raceLead(f, snapshot.league)}${cutoff(f)}</div><div class="freshness"><span>Data checked ${dateLabel(data.checkedAt, true)}</span><a href="./post.html">The Touchdown Post · Week ${issue.week} · Edition published ${dateLabel(issue.publishedAt)}</a></div><div class="club-columns">${!f.final ? slate(f) : ""}${moves(data, f.teams)}</div>`,
+    `<div class="club-dateline"><span>${esc(f.season)} season · ${f.final ? "Season finale" : "Week " + (f.week + 1)}</span>${directory}</div><div class="lead-grid">${playoff ? playoffLead(f, snapshot.bracket, data) : raceLead(f, snapshot.league)}${cutoff(f)}</div><div class="freshness"><span>Data checked ${dateLabel(data.checkedAt, true)}</span><a href="./post.html">The Touchdown Post · Week ${issue.week} · Edition published ${dateLabel(issue.publishedAt)}</a></div><div class="club-columns">${!f.final ? slate(f) : ""}${moves(data, f.teams)}</div>`,
   );
 }
 
@@ -152,7 +152,7 @@ export function renderChampions(f, data) {
     "champions",
     "Champions",
     "The title game and winning lineup from every completed season.",
-    `<div class="club-page-title"><p class="club-kicker">League history · Established 2025</p><h1>Champions</h1></div>${entries.join("") || "<p>The first championship is still to come.</p>"}`,
+    `<div class="club-page-title"><h1>Champions</h1><p>League champions since the inaugural 2025 season.</p></div>${entries.join("") || "<p>The first championship is still to come.</p>"}`,
   );
 }
 
@@ -187,6 +187,6 @@ export function renderGuide(f, league) {
     "guide",
     "League Guide",
     "League lineup, scoring, waiver, trade and playoff rules.",
-    `<div class="club-page-title"><p class="club-kicker">${esc(f.season)} season</p><h1>League Guide</h1></div><div class="guide-rules">${rule("Lineup slots", `<div class="slots">${slots}</div><p>FLEX accepts a running back, wide receiver or tight end.</p>`)}${rule("Scoring", `<p>${score.rec === 1 ? "Full PPR" : esc(score.rec) + " PPR"} · ${score.rec} point per reception. A passing touchdown earns ${score.pass_td} points. Rushing and receiving touchdowns earn ${score.rush_td} and ${score.rec_td} points respectively.</p>`)}${rule("Waivers", `<p>${waiver} Weekly claims clear on ${day}. Dropped players are subject to a ${s.waiver_clear_days}-day waiver period.</p>`)}${rule("Trade deadline", `<p>${s.trade_deadline ? "Week " + s.trade_deadline + " is the final week for trades." : "The league has no trade deadline."}</p>`)}${rule("Playoff qualification", `<p>The top ${s.playoff_teams} teams advance after Week ${s.playoff_week_start - 1}. The playoffs start in Week ${s.playoff_week_start}.</p>`)}${rule("Tiebreaks", '<p>Rank teams by regular-season record, then total points for, then higher points against. If all three are tied, Sleeper uses a coin flip unless the commissioner sets custom seeds. A tied playoff game goes to the higher seed.</p><a href="https://support.sleeper.com/en/articles/4238872-can-i-set-tiebreakers">Sleeper’s tiebreak rules ↗</a>', "tiebreaks")}${rule("Commissioner notes", '<p><time datetime="2026-12-08">8 Dec 2026</time> · The commissioner confirmed 2025 as the inaugural season. No house-rule exceptions have been recorded.</p>')}<p><a href="${api(f.leagueId)}">League settings on Sleeper ↗</a></p></div>`,
+    `<div class="club-page-title"><h1>League Guide</h1><p>Rules for the ${esc(f.season)} season</p></div><div class="guide-rules">${rule("Lineup slots", `<div class="slots">${slots}</div><p>FLEX accepts a running back, wide receiver or tight end.</p>`)}${rule("Scoring", `<p>${score.rec === 1 ? "Full PPR" : esc(score.rec) + " PPR"} · ${score.rec} point per reception. A passing touchdown earns ${score.pass_td} points. Rushing and receiving touchdowns earn ${score.rush_td} and ${score.rec_td} points respectively.</p>`)}${rule("Waivers", `<p>${waiver} Weekly claims clear on ${day}. Dropped players are subject to a ${s.waiver_clear_days}-day waiver period.</p>`)}${rule("Trade deadline", `<p>${s.trade_deadline ? "Week " + s.trade_deadline + " is the final week for trades." : "The league has no trade deadline."}</p>`)}${rule("Playoff qualification", `<p>The top ${s.playoff_teams} teams advance after Week ${s.playoff_week_start - 1}. The playoffs start in Week ${s.playoff_week_start}.</p>`)}${rule("Tiebreaks", '<p>Rank teams by regular-season record, then total points for, then higher points against. If all three are tied, Sleeper uses a coin flip unless the commissioner sets custom seeds. A tied playoff game goes to the higher seed.</p><a href="https://support.sleeper.com/en/articles/4238872-can-i-set-tiebreakers">Sleeper’s tiebreak rules ↗</a>', "tiebreaks")}${rule("Commissioner notes", '<p><time datetime="2026-12-08">8 Dec 2026</time> · The commissioner confirmed 2025 as the inaugural season. No house-rule exceptions have been recorded.</p>')}<p><a href="${api(f.leagueId)}">League settings on Sleeper ↗</a></p></div>`,
   );
 }
