@@ -1,0 +1,30 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "docs/champions.html",
+          "docs/guide.html",
+          "docs/index.html",
+          "docs/post.html",
+          "docs/season.html"
+        ],
+        "createdAt": "2026-12-08T10:50:23.259Z",
+        "reason": "Clubhouse design review: these five pages share the inherited newsprint background with the weekly Post, the printed rivalry illustration and the framed title lineup."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/season.html"
+        ],
+        "createdAt": "2026-12-08T10:50:43.157Z",
+        "reason": "Clubhouse design review: Chrome measured body/h1/h2/h3 at 16/64/44.8/32px on desktop and 16/42.4/32.8/23.2px at both phone widths. The static scan misses the responsive font shorthand."
+      }
+    ]
+  }
+}

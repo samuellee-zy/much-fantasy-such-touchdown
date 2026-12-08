@@ -19,6 +19,8 @@ async function read(path) {
   }
 }
 
+export { read as readSleeper };
+
 async function players() {
   const file = ".weekly/players.json";
   if (
@@ -79,7 +81,7 @@ export async function fetchLeague(leagueId) {
       week < 18 && league.status !== "complete"
         ? read(path + "/matchups/" + (week + 1))
         : [],
-      playoffStart > 0 && week >= playoffStart
+      playoffStart > 0 && week + 1 >= playoffStart
         ? read(path + "/winners_bracket")
         : [],
     ],

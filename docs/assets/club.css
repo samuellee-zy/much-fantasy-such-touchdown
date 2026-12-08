@@ -1,0 +1,558 @@
+:root {
+  --club-deep: #163e32;
+  --club-orange: #994121;
+  --club-cream: #faf7ee;
+  --club-rule: #cac9bb;
+}
+.club-header {
+  background: var(--club-cream);
+  border-bottom: 1px solid var(--club-rule);
+}
+.club-bar {
+  padding: 0 4vw;
+  background: var(--club-deep);
+  color: #fff8e7;
+}
+.club-bar .wrap,
+.club-nav,
+.club-dateline,
+.freshness,
+.issue-links,
+.entry-links {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+.club-bar .wrap {
+  width: min(100%, 1240px);
+  justify-content: space-between;
+  min-height: 68px;
+}
+.club-wordmark {
+  font: 400 clamp(1.3rem, 2.7vw, 2rem) / 1.1 var(--serif);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.club-wordmark .ball {
+  background: #e7af74;
+}
+.league-link {
+  font-size: 0.85rem;
+  color: #f3ebd6;
+  text-decoration: none;
+}
+.club-nav {
+  gap: clamp(12px, 3.5vw, 52px);
+}
+.club-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 49px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.92rem;
+  border-bottom: 3px solid transparent;
+}
+.club-nav a[aria-current] {
+  color: var(--club-orange);
+  border-color: currentColor;
+}
+.club-nav a:hover,
+.club-main a:hover {
+  text-decoration: underline;
+}
+.club-main {
+  padding-bottom: 60px;
+}
+.club-main h1,
+.club-main h2,
+.club-main h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--club-deep);
+}
+.club-main h1 {
+  font-size: clamp(2.5rem, 5.5vw, 5.3rem);
+  line-height: 1;
+  letter-spacing: -0.039em;
+  text-wrap: balance;
+}
+.club-main h2 {
+  font-size: clamp(1.85rem, 3vw, 2.7rem);
+  line-height: 1.12;
+}
+.club-main h3 {
+  font-size: 1.65rem;
+  line-height: 1.15;
+}
+.club-dateline {
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--club-rule);
+}
+.club-dateline > span,
+.club-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 800;
+  font-size: 0.72rem;
+}
+.club-kicker {
+  color: var(--club-orange);
+  margin: 0 0 0.55rem;
+}
+.team-directory {
+  position: relative;
+  z-index: 2;
+}
+.club-main summary {
+  cursor: pointer;
+  color: var(--club-deep);
+  font-weight: 750;
+  padding: 0.6em 0;
+}
+.team-directory summary {
+  font-size: 0.88rem;
+  padding: 3px 0;
+}
+.team-directory ul {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: min(350px, 90vw);
+  background: var(--paper);
+  border: 1px solid var(--club-rule);
+  padding: 0.75rem 1rem;
+  margin: 0.4rem 0;
+  list-style: none;
+}
+.team-directory li {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+.team-directory li a:last-child {
+  font-size: 0.78rem;
+  color: var(--club-orange);
+}
+.lead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.53fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  margin: 24px 0;
+  align-items: center;
+}
+.race-copy > p:last-child,
+.postseason-lead > p {
+  margin: 12px 0 16px;
+  max-width: 64ch;
+  color: var(--muted);
+}
+.match-poster {
+  background: var(--club-deep);
+  color: #fff6df;
+  border: 1px solid var(--club-deep);
+}
+.match-poster > img {
+  width: 100%;
+  height: clamp(125px, 16vw, 215px);
+  display: block;
+  object-fit: cover;
+  object-position: 50% 47%;
+}
+.match-poster .poster-teams,
+.slate li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+.match-poster .poster-teams {
+  padding: 12px 18px;
+  background: var(--club-deep);
+}
+.poster-teams > div,
+.slate li > div {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.poster-teams > div:last-child,
+.slate li > div:last-child {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.club-main .portrait {
+  flex: none;
+  width: 35px;
+  height: 35px;
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-grid;
+  place-items: center;
+  background: #d9d5bd;
+  color: #173b30;
+  font: 700 17px var(--sans);
+}
+.club-main .portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.poster-teams a,
+.slate li a {
+  font-weight: 750;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.poster-teams small,
+.slate small {
+  display: block;
+  font-size: 0.78rem;
+}
+.vs {
+  font:
+    italic 1.15rem Georgia,
+    serif;
+  opacity: 0.8;
+}
+.cutoff {
+  border-block: 3px double var(--club-deep);
+  padding: 20px 0 16px;
+}
+.club-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  margin: 16px 0 10px;
+}
+.club-table :is(td, th) {
+  text-align: left;
+  padding: 0.65em 0.4em;
+  border-bottom: 1px solid var(--club-rule);
+}
+.club-table th a {
+  text-decoration: none;
+}
+.club-table thead th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.club-table tr > :last-child {
+  text-align: right;
+}
+.cutoff .club-table {
+  font-size: 0.9rem;
+}
+.cutoff td {
+  white-space: nowrap;
+}
+.cut-line {
+  background: #e4eadc;
+}
+.cut-line :is(td, th) {
+  border-bottom: 2px dashed var(--green);
+}
+.cutoff > p:not(.club-kicker) {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.cut-links,
+.entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  margin-top: 16px;
+  font-weight: 700;
+  font-size: 0.87rem;
+}
+.freshness {
+  font-size: 0.8rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  color: var(--muted);
+  border-block: 1px solid var(--club-rule);
+  padding: 12px 0;
+}
+.club-columns {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: 38px;
+}
+.club-heading {
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--club-deep);
+}
+.slate ul,
+.moves ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.slate li {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--club-rule);
+}
+.moves li {
+  display: grid;
+  grid-template-columns: 85px 1fr;
+  gap: 0.6rem;
+  border-bottom: 1px solid var(--club-rule);
+  padding: 12px 0;
+}
+.moves li p,
+.move-date {
+  font-size: 0.84rem;
+}
+.move-date {
+  color: var(--muted);
+}
+.club-page-title > p { margin-top: .65rem; color: var(--muted); }
+.club-page-title {
+  border-bottom: 3px double var(--club-deep);
+  padding: 30px 0 20px;
+  margin-bottom: 24px;
+}
+.champ-entry {
+  max-width: 900px;
+  margin: 0 auto 52px;
+}
+.champ-frame {
+  text-align: center;
+  background: var(--club-deep);
+  border: 6px solid #674b38;
+  padding: 10px;
+  color: #fff8dd;
+}
+.frame-inside {
+  border: 1px solid #ccad77;
+  padding: clamp(12px, 2.5vw, 30px);
+}
+.frame-inside .club-kicker {
+  color: #eac48a;
+}
+.frame-inside h2 {
+  font-size: clamp(2.5rem, 5vw, 4.75rem);
+  color: inherit;
+  margin-bottom: 0.25em;
+}
+.team-photo {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+.team-photo > span {
+  width: 11.11%;
+  aspect-ratio: 1;
+  position: relative;
+  background: #dcd9cb;
+  overflow: hidden;
+}
+.team-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) sepia(0.2);
+}
+.team-photo b {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  font: 750 0.63rem/1.5 var(--sans);
+  background: #163e32ec;
+}
+.frame-inside > p:last-child {
+  margin-top: 15px;
+}
+.champ-lineup {
+  max-width: 680px;
+  margin: 24px auto 0;
+}
+.champ-lineup > p {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.champ-lineup details {
+  border-bottom: 1px solid var(--club-rule);
+}
+.champ-lineup .club-table {
+  margin-top: 8px;
+}
+.guide-rules {
+  max-width: 900px;
+}
+.guide-rules section {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 2fr;
+  gap: 30px;
+  border-bottom: 1px solid var(--club-rule);
+  padding: 20px 0;
+}
+.guide-rules h2 {
+  font-size: 1.7rem;
+}
+.guide-rules a {
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+.guide-rules > p {
+  margin-top: 20px;
+}
+.slots {
+  display: flex;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.issue-links {
+  padding-block: 9px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+:where(summary, button, select):focus-visible {
+  outline: 3px solid #b46820;
+  outline-offset: 3px;
+}
+@media (max-width: 800px) {
+  .lead-grid,
+  .club-columns {
+    grid-template-columns: 1fr;
+  }
+  .club-columns {
+    margin-top: 22px;
+  }
+  .lead-grid {
+    margin-top: 20px;
+  }
+  .club-dateline {
+    padding-block: 12px;
+  }
+  .cutoff {
+    padding-top: 14px;
+  }
+  .freshness {
+    gap: 0.35rem;
+  }
+}
+@media (max-width: 680px) {
+  .club-bar { padding: 0 16px; }
+}
+@media (max-width: 560px) {
+  .club-bar .wrap {
+    min-height: 52px;
+  }
+  .league-link {
+    font-size: 0.72rem;
+  }
+  .club-wordmark {
+    gap: 7px;
+  }
+  .club-wordmark .ball {
+    width: 20px;
+    height: 13px;
+  }
+  .club-nav {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .club-nav a {
+    font-size: 0.76rem;
+    line-height: 1.1;
+    min-height: 44px;
+    text-align: center;
+    max-width: 22%;
+  }
+  .club-nav a:nth-child(2) {
+    max-width: 68px;
+  }
+  .club-main h1 {
+    font-size: clamp(2.25rem, 10.5vw, 3.2rem);
+  }
+  .match-poster .poster-teams {
+    padding: 10px;
+    gap: 5px;
+  }
+  .poster-teams > div,
+  .slate li > div {
+    gap: 6px;
+  }
+  .poster-teams a {
+    font-size: 0.91rem;
+  }
+  .club-main .portrait {
+    width: 27px;
+    height: 27px;
+  }
+  .club-dateline > span {
+    font-size: 0.62rem;
+  }
+  .club-dateline {
+    gap: 0.5rem;
+  }
+  .race-copy > p:last-child {
+    font-size: 0.95rem;
+  }
+  .freshness {
+    display: grid;
+  }
+  .guide-rules section {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .club-page-title {
+    padding-top: 22px;
+  }
+  .team-photo {
+    flex-wrap: wrap;
+  }
+  .team-photo > span {
+    width: 19%;
+  }
+  .issue-links {
+    gap: 12px;
+  }
+}
+
+.club-wordmark em {
+  font-style: normal;
+  color: #efc59b;
+}
+
+@media (max-width: 560px) {
+  .club-bar .league-link {
+    display: none;
+  }
+  .club-bar .wrap {
+    justify-content: center;
+  }
+  .club-nav {
+    display: grid;
+    grid-template-columns: 1.02fr 1.25fr 0.74fr 1.09fr 0.77fr;
+    column-gap: 3px;
+  }
+  .club-nav a,
+  .club-nav a:nth-child(2) {
+    max-width: none;
+    justify-content: center;
+  }
+}
+@media (max-width: 350px) {
+  .club-nav a {
+    font-size: 0.69rem;
+  }
+  .match-poster > img {
+    height: 85px;
+  }
+  .race-copy > p:last-child {
+    margin: 8px 0 12px;
+  }
+}

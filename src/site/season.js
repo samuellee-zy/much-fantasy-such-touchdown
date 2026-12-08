@@ -109,11 +109,7 @@ function players(data) {
 }
 
 export function renderSeason(f, issue, data, columns) {
-  const sections =
-    '<a href="./#recap">Results</a>' +
-    (columns.standings ? '<a href="./#standings">Standings</a>' : "") +
-    (columns.preview && !f.final ? '<a href="./#next">Week ahead</a>' : "");
-  const header = masthead(f, issue, "season", sections, "season-main");
+  const header = masthead(f, issue, "season", "", "season-main");
   const last = data.rounds.at(-1);
   const title = `Season analysis · ${f.season} · The Touchdown Post`;
   let content =
@@ -152,6 +148,6 @@ export function renderSeason(f, issue, data, columns) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
 <meta name="description" content="Season standings, weekly scoring trends, schedule comparisons and starting player totals for ${esc(f.name)}"><meta name="theme-color" content="#143b30">
-<link rel="stylesheet" href="./assets/paper.css"><link rel="stylesheet" href="./assets/show.css?v=3"><link rel="stylesheet" href="./assets/season.css"><script type="module" src="./assets/js/season.js"></script></head><body>
+<link rel="stylesheet" href="./assets/paper.css"><link rel="stylesheet" href="./assets/show.css?v=3"><link rel="stylesheet" href="./assets/season.css"><script type="module" src="./assets/js/season.js"></script><link rel="stylesheet" href="./assets/club.css"></head><body>
 ${header}<main class="wrap season-main" id="season-main">${content}</main><footer><div class="wrap"><b>The Touchdown Post</b><span>${esc(f.season)} season</span><a href="https://sleeper.com/leagues/${encodeURIComponent(f.leagueId)}">League data from Sleeper</a></div></footer></body></html>\n`;
 }

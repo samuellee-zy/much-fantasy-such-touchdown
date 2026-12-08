@@ -1,121 +1,96 @@
 {
   "leagueId": "1389372443671420928",
   "season": "2026",
-  "week": 11,
-  "publishedAt": "2026-11-24T13:06:58.017Z",
+  "week": 13,
+  "publishedAt": "2026-12-08T10:32:41.287Z",
   "managers": {
     "1": {
-      "hash": "c9d1ec76c0d1247ef8a341419b5f02051383a39cfcf4fbd1ae9e6702be84e60a",
-      "text": "You finished 4th in weekly scoring and took the matchup by 18.40. Dak Prescott led your starters with 43.90 points from the QB slot. Might as well give the quarterback your manager password and take the weekend off.",
-      "quip": "Might as well give the quarterback your manager password and take the weekend off."
+      "hash": "63f4160b41c27e5f0f599bf7c39aadb4d540ed110746e2d416d33317a686a978",
+      "text": "You landed 10th in weekly scoring, 56.36 points shy of Zentio. On the bench, Matthew Golden outscored Tucker Kraft by 21.90 and was eligible for the same FLEX slot. Oof, the flex call left points lounging on the bench while your weekly score booked the basement suite.",
+      "quip": "Oof, the flex call left points lounging on the bench while your weekly score booked the basement suite."
     },
     "2": {
-      "hash": "839a262cd31d3d18c833e1a2c5e40317fa78eb81bd2a1ee8306f19a8007da6d9",
-      "text": "CashCab2 beat you by 9.20 points despite your 121.66. On the bench, Darren Waller outscored Dalton Kincaid by 7.20 and was eligible for the same TE slot. Your team name filed the scouting report and you still started the guy.",
-      "quip": "Your team name filed the scouting report and you still started the guy."
+      "hash": "c30dfdfc3747bcfcf813dda410a78812f1c9eacc7a80f4a02b38a57d8fd9728f",
+      "text": "Never Gonna Gibbs You Up beat you by 39.50 points despite your 99.36. On the bench, Dalton Kincaid outscored Stefon Diggs by 8.10 and was eligible for the same FLEX slot.",
+      "quip": ""
     },
     "3": {
-      "hash": "efce4a030215a37ea75c124c39def09763c7d88079e926e2dcc21149e4b5de8f",
-      "text": "You landed 10th in weekly scoring, 38.24 points shy of Zentio. Patrick Mahomes and Chris Olave put up 50.16 between them. Apparently the rest of the lineup thought this was a doubles tournament.",
-      "quip": "Apparently the rest of the lineup thought this was a doubles tournament."
+      "hash": "4cef4fee487fcab5d5a46fc23a79e68b4ab0148927711e5ed5508469146a46fc",
+      "text": "You landed 9th in weekly scoring, 86.06 points shy of prateekrai. On the bench, Xavier Hutchinson outscored Chris Olave by 10.40 and was eligible for the same WR slot. Leaving those points parked at wide receiver made your lineup look like it was actively avoiding help.",
+      "quip": "Leaving those points parked at wide receiver made your lineup look like it was actively avoiding help."
     },
     "4": {
-      "hash": "6ae0ac53dda0a375d3a914ec606225b8231363004b522563744156f358524c95",
-      "text": "Never Gonna Gibbs You Up beat you by 29.12 points despite your 116.92. On the bench, George Kittle outscored Isaiah Likely by 13.90 and was eligible for the same TE slot. Lovely seats for the tight end who could have helped.",
-      "quip": "Lovely seats for the tight end who could have helped."
+      "hash": "a3c910ff1e41e3a137f0ab0223bfb6422d5ba7477bdf4e951f69df2269d72beb",
+      "text": "A 26.88-point win over Cooked by Flowers puts your 140.38 in the books. On the bench, Brock Purdy outscored Sam Darnold by 30.04 and was eligible for the same QB slot. Meanwhile, your quarterback bench turned lineup management into a weekly puzzle with the answer circled in red.",
+      "quip": "Meanwhile, your quarterback bench turned lineup management into a weekly puzzle with the answer circled in red."
     },
     "5": {
-      "hash": "372a8751ae20c43adb0b5b65778a546d99b24abcc19837c20db9ebe5c071b126",
-      "text": "You finished 3rd in weekly scoring and took the matchup by 38.24. CeeDee Lamb and Travis Kelce put up 55.60 between them. Please remind the rest of the lineup that watching is a paid ticket.",
-      "quip": "Please remind the rest of the lineup that watching is a paid ticket."
+      "hash": "184efca006fb36742f4cc3f4de0903a79aefd159a507e9408b35908811650e9f",
+      "text": "You finished 7th in weekly scoring and took the matchup by 56.36. Kirk Cousins and CeeDee Lamb put up 47.58 between them. Fine, that pairing did the heavy lifting while the rest of the lineup contributed decorative numbers.",
+      "quip": "Fine, that pairing did the heavy lifting while the rest of the lineup contributed decorative numbers."
     },
     "6": {
-      "hash": "f4630df83221828f5e690d6f28b93b36eaad824534e439cb2c06f474032e2e97",
-      "text": "You set the league high at 146.04 and beat Love thy Nabers by 29.12. Ashton Jeanty and Jahmyr Gibbs put up 55.70 between them. Calling this a balanced attack is very generous to the receivers.",
-      "quip": "Calling this a balanced attack is very generous to the receivers."
+      "hash": "c62a1d709f5ba4712cf2b465be14c5e7290c41e3d98c3cce7e07b30923bbfe80",
+      "text": "A 39.50-point win over KINCAID IS A BUM puts your 138.86 in the books. Rome Odunze and Jahmyr Gibbs put up 53.40 between them. Together, your stars piled up points like the rest of your lineup was just there to hold their coats.",
+      "quip": "Together, your stars piled up points like the rest of your lineup was just there to hold their coats."
     },
     "7": {
-      "hash": "87af253a6332148c1239a516114fec65e3c83e5a5bd3f66ea0e72602f0d1ce9c",
-      "text": "You landed 9th in weekly scoring, 5.46 points shy of prateekrai. Jameson Williams led your starters with 19.30 points from the WR slot. Your leading receiver brought a ladder and the rest of the lineup held the clipboard.",
-      "quip": "Your leading receiver brought a ladder and the rest of the lineup held the clipboard."
+      "hash": "8a02e2519576bbf2150cb871474f04f7ce11a410d76c2ebf1fe34cc817471796",
+      "text": "Your 113.50 would have beaten 4 other teams, but Love thy Nabers put the win 26.88 points out of reach. On the bench, DK Metcalf outscored Jameson Williams by 6.50 and was eligible for the same WR slot. DK on the bench turned a close-to-competitive week into a masterclass in sitting on your options.",
+      "quip": "DK on the bench turned a close-to-competitive week into a masterclass in sitting on your options."
     },
     "8": {
-      "hash": "af2fb9d2c13dae2bde279a86f58956d394829755335cca1654c19bbc1f36249c",
-      "text": "To Infinity & Bijan beat you by 18.40 points despite your 106.30. Javonte Williams and Joe Burrow put up 48.00 between them. Try sending the rest of the roster directions to the stadium.",
-      "quip": "Try sending the rest of the roster directions to the stadium."
+      "hash": "c20a2438b7a21ddfcd3de3b8b128ac38bb62ef0babd64126bbf9ff16c6641c86",
+      "text": "CashCab2 beat you by 6.64 points despite your 118.44. On the bench, KC Concepcion Jr. outscored Jalen Coker by 15.40 and was eligible for the same FLEX slot.",
+      "quip": ""
     },
     "9": {
-      "hash": "40cce713add9b34ef796a93949de0af4e0ede71d404b320a42b23a470ee0d737",
-      "text": "You finished 2nd in weekly scoring and took the matchup by 9.20. Jonah Coleman led your starters with 34.90 points from the RB slot. Pretty bold to charge cab fare when your running back did all that walking.",
-      "quip": "Pretty bold to charge cab fare when your running back did all that walking."
+      "hash": "ba7c8059c7fb8f883bcc4dcff4f1498d374bea62ca9b83b9be6a605ff2b213a7",
+      "text": "You finished 4th in weekly scoring and took the matchup by 6.64. Josh Allen and Keenan Allen put up 49.58 between them.",
+      "quip": ""
     },
     "10": {
-      "hash": "a641c2bebaed1a76c7b501e1acc6b72889feb90cd66f23d69ede4e63117a99b7",
-      "text": "A 5.46-point win over Cooked by Flowers puts your 110.84 in the books. On the bench, Mike Evans outscored Justin Jefferson by 10.20 and was eligible for the same WR slot. The victory lap looks a little awkward with that much insurance still on the bench.",
-      "quip": "The victory lap looks a little awkward with that much insurance still on the bench."
+      "hash": "11d0b8fd3e0b93741fb9a8de64d217ce0c91856cb59a849528e843fc7938ba0c",
+      "text": "You set the league high at 146.86 and beat rngbot1 by 86.06. Justin Jefferson led your starters with 40.90 points from the WR slot.",
+      "quip": ""
     }
   },
   "notebook": [
     {
-      "playerId": "3294",
-      "url": "https://www.dallascowboys.com/news/dak-prescott-cowboys-offense-find-rhythm-answers-for-everything-vs-titans",
-      "date": "2026-11-22",
-      "evidence": "four through the air and one rushing against Tennessee",
-      "summary": "Prescott threw four touchdown passes and ran for a fifth. Both CeeDee Lamb and George Pickens topped 100 receiving yards, the first time this season they did it in the same game."
+      "playerId": "6794",
+      "url": "https://www.nfl.com/news/2026-nfl-season-week-13-what-we-learned-from-sunday-s-games",
+      "date": "2026-12-06",
+      "evidence": "finishing with 219 yards and a touchdown in Week 13."
     },
     {
-      "playerId": "13345",
-      "url": "https://www.denverbroncos.com/news/the-way-he-played-today-was-special-rb-jonah-coleman-posts-historic-111-yard-3-touchdown-rushing-performance-vs-raiders",
-      "date": "2026-11-23",
-      "evidence": "111 rushing yards and three rushing touchdowns",
-      "summary": "After Las Vegas tied the game at 17, Coleman scored on Denver’s next two drives. His three rushing touchdowns included runs from four and seven yards in that second-half stretch."
-    },
-    {
-      "playerId": "12527",
-      "url": "https://www.raiders.com/news/by-the-numbers-ashton-jeanty-jack-bech-step-up-against-broncos-to-overcome-absence-of-brock-bowers",
-      "date": "2026-11-24",
-      "evidence": "five catches for 90 yards",
-      "summary": "Jeanty’s biggest gain came as a receiver. He took a wheel route 68 yards for a touchdown and finished with 169 yards from scrimmage against Denver."
+      "playerId": "6804",
+      "url": "https://www.packers.com/news/packers-saints-in-game-updates-week-13-2026",
+      "date": "2026-12-06",
+      "evidence": "QB Jordan Love finished 19-of-31 for 344 yards with three TDs, one INT"
     }
   ],
   "previewResearch": {
-    "checkedOn": "2026-11-24",
-    "articles": {
-      "2-4": {
-        "playerId": "8167",
-        "url": "https://www.therams.com/news/los-angeles-rams-vs-green-bay-packers-how-to-watch-listen-to-and-live-stream-week-12-2026",
-        "date": "2026-11-21",
-        "evidence": "Christian Watson (52 catches, 916 receiving yards, 7 TDs)",
-        "summary": "Green Bay takes 916 receiving yards and seven scores from Watson into the Rams game. With Jordan Love starting for the opposing fantasy team, a Love-to-Watson touchdown would put points on both sides of this matchup."
-      },
-      "1-3": {
-        "playerId": "12501",
-        "url": "https://www.therams.com/news/first-look-rams-host-packers-on-thanksgiving-eve-in-week-12-2026",
-        "date": "2026-11-19",
-        "evidence": "five receptions for 70 yards",
-        "summary": "Matthew Golden led Green Bay with 70 receiving yards on five catches before the bye. The Wednesday opener puts his receiving work directly up against Rams running back Kyren Williams on the other fantasy roster."
-      },
-      "5-6": {
-        "playerId": "6790",
-        "url": "https://www.detroitlions.com/news/key-questions-detroit-lions-quick-turnaround-thanksgiving-day-game",
-        "date": "2026-11-23",
-        "evidence": "running back D'Andre Swift as skill weapons the Lions must look to contain",
-        "summary": "Detroit coach Dan Campbell singled out Swift among the Bears he needs to contain on Thanksgiving. On the other side, Jahmyr Gibbs faces a Chicago defense allowing 94 rushing yards per game. Both backs feature in this fantasy matchup."
-      },
-      "7-9": {
-        "playerId": "12507",
-        "url": "https://www.chargers.com/news/patriots-week-12-justin-herbert-2026",
-        "date": "2026-11-23",
-        "evidence": "longest rush of the year (36 yards)",
-        "summary": "Hampton broke a 36-yard run against the Jets, his longest this season. The Chargers now host New England after the Patriots’ bye. Hampton and teammate Ladd McConkey line up for opposite fantasy teams, splitting the stakes on every red-zone play."
-      },
-      "8-10": {
-        "playerId": "4866",
-        "url": "https://www.philadelphiaeagles.com/news/eagles-at-cowboys-injury-report-2026-nfl-week-12-thanksgiving",
-        "date": "2026-11-23",
-        "evidence": "after his 75-yard, one-touchdown performance",
-        "summary": "Barkley gained 75 yards and scored against Pittsburgh. Philadelphia estimated he would have been limited on Monday ahead of Thursday’s game in Dallas. The next practice report is worth checking before his Thanksgiving kickoff."
-      }
+    "checkedOn": "2026-12-08",
+    "articles": {}
+  },
+  "fixtureNotes": [
+    {
+      "text": "Kansas City at Cincinnati now kicks off at 1 p.m. ET on Sunday, December 13. Lineups for those players lock at the earlier kickoff.",
+      "source": "NFL Communications",
+      "date": "2026-12-01",
+      "url": "https://media.nfl.com/news-and-releases/week-14-schedule-change--chiefs-bengals-to-1-p-m--et",
+      "playerIds": [
+        "KC",
+        "CIN",
+        "4046",
+        "6770",
+        "7564",
+        "9224",
+        "7839",
+        "10229",
+        "1466",
+        "4993"
+      ]
     }
-  }
+  ]
 }

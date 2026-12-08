@@ -11,9 +11,8 @@ import {
 import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 import { buildFacts } from "./analysis/facts.js";
-import { buildSeason } from "./analysis/season.js";
+import { publicFiles } from "./public-files.js";
 import { render } from "./site/render.js";
-import { renderSeason } from "./site/season.js";
 import { fetchLeague } from "./data/sleeper.js";
 import { researchPreviews } from "./editorial/preview-research.js";
 import { researchNotebook } from "./editorial/notebook.js";
@@ -24,9 +23,9 @@ const config = JSON.parse(await readFile("league.json", "utf8"));
 const publish = process.argv.includes("--publish");
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 
-async function readPrevious() {
+async function readPrevious(file) {
   try {
-    return JSON.parse(await readFile("edition.json", "utf8"));
+    return JSON.parse(await readFile(file, "utf8"));
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
     return null;
@@ -91,13 +90,7 @@ async function verifyPages(url, html) {
   );
 }
 
-async function run() {
-  if (publish && git("branch", "--show-current") !== "main")
-    throw new Error("Publish from the main branch.");
-  const snapshot = await fetchLeague(config.leagueId);
-  const facts = buildFacts(snapshot);
-  const season = buildSeason(snapshot, facts);
-  const previous = await readPrevious();
+async function makePost(facts, previous) {
   const same =
     previous?.leagueId === config.leagueId &&
     previous.season === facts.season &&
@@ -131,8 +124,8 @@ async function run() {
       same ? previous.previewResearch : null,
     );
   }
+  if (same && previous.fixtureNotes) issue.fixtureNotes = previous.fixtureNotes;
   const html = render(facts, issue, config.columns);
-  const seasonHtml = renderSeason(facts, issue, season, config.columns);
   const managerCount = [...html.matchAll(/data-manager="(\d+)"/g)].map((m) =>
     Number(m[1]),
   );
@@ -157,14 +150,43 @@ async function run() {
     rosterEntries
   )
     throw new Error("Player coverage is incomplete.");
-  await replaceIfChanged("edition.json", JSON.stringify(issue, null, 2) + "\n");
-  await replaceIfChanged("docs/index.html", html);
-  await replaceIfChanged("docs/season.html", seasonHtml);
+  return { issue, html };
+}
+
+async function run() {
+  const daily = process.argv.includes("--facts-only");
+  if (publish) {
+    if (git("branch", "--show-current") !== "main")
+      throw new Error("Publish from the main branch.");
+    git("pull", "--ff-only", "origin", "main");
+  }
+  const snapshot = await fetchLeague(config.leagueId);
+  const facts = buildFacts(snapshot);
+  const previous = await readPrevious("edition.json");
+  if (daily && !previous)
+    throw new Error("The weekly Post must be initialized first.");
+  const archive = await readPrevious("clubhouse.json");
+  const { issue, html } = daily
+    ? { issue: previous }
+    : await makePost(facts, previous);
+  const output = await publicFiles(
+    snapshot,
+    facts,
+    issue,
+    archive,
+    config.columns,
+  );
+  if (!daily) {
+    output["docs/post.html"] = html;
+    output["edition.json"] = JSON.stringify(issue, null, 2) + "\n";
+  }
+  for (const [file, contents] of Object.entries(output))
+    await replaceIfChanged(file, contents);
   console.log(
-    `Week ${facts.week}: ${facts.games.length} results, ${managerCount.length} managers, ${facts.upcoming.length} upcoming matchups.`,
+    `Week ${facts.week}: ${facts.games.length} results, ${facts.standings.length} managers, ${facts.upcoming.length} upcoming matchups.`,
   );
   if (!publish) return;
-  const files = ["docs/index.html", "docs/season.html", "edition.json"];
+  const files = Object.keys(output);
   if (git("status", "--porcelain", "--", ...files)) {
     git("add", "--", ...files);
     git(
@@ -178,10 +200,13 @@ async function run() {
   }
   // Retry a previous local commit's push even when this run's output is unchanged.
   git("push", "origin", "main");
-  await Promise.all([
-    verifyPages(config.siteUrl, html),
-    verifyPages(new URL("season.html", config.siteUrl), seasonHtml),
-  ]);
+  await Promise.all(
+    Object.entries(output)
+      .filter(([file]) => file.endsWith(".html"))
+      .map(([file, content]) =>
+        verifyPages(new URL(file.slice(5), config.siteUrl), content),
+      ),
+  );
   console.log("Live at " + config.siteUrl);
 }
 

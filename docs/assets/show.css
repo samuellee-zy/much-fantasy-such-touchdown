@@ -132,7 +132,6 @@
   margin: auto 0;
   padding: 22px clamp(18px, 3vw, 40px) 6px;
   color: var(--signal);
-  text-shadow: 0 2px 10px #092c22;
   line-height: 1;
 }
 .show-graphic small {
@@ -357,7 +356,7 @@
   }
 }
 .archive-credit {
-  font-size: 0.73rem;
+  font-size: 0.8125rem;
   text-align: right;
   color: var(--muted);
   margin: 8px 0 15px;
@@ -748,7 +747,7 @@
     min-height: 34px;
   }
   .reel-transport span {
-    font-size: 0.73rem;
+    font-size: 0.8125rem;
   }
   .reel-mast {
     padding: 7px 12px;

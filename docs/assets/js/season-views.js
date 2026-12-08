@@ -18,7 +18,7 @@ export const winGap = (r, count) =>
 export const signed = (n) =>
   (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toFixed(2);
 const teamLink = (team) =>
-  `<a href="./#manager-${team.id}">${escape(team.name)}</a>`;
+  `<a href="./post.html#manager-${team.id}">${escape(team.name)}</a>`;
 
 export function roundTable(data, index, mode) {
   const round = data.rounds[index],

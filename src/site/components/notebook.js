@@ -19,5 +19,5 @@ export function notebookPanel(f, stories) {
     ];
   });
   if (!cards.length) return "";
-  return `<section id="notebook" class="notebook"><span class="eyebrow">Around the NFL</span><h2>The notebook</h2>${cards.join("")}</section>`;
+  return `<section id="notebook" class="notebook"><h2>NFL notebook</h2>${cards.join("")}</section>`;
 }
