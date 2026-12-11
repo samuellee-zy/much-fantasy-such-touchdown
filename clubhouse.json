@@ -2,7 +2,7 @@
   "leagueId": "1389372443671420928",
   "season": "2026",
   "week": 13,
-  "checkedAt": "2026-12-10T01:35:59.243Z",
+  "checkedAt": "2026-12-11T04:31:19.323Z",
   "champions": [
     {
       "season": "2025",
@@ -114,176 +114,178 @@
   ],
   "moves": [
     {
-      "id": "1435414034823254016",
-      "date": "2026-12-06T21:18:03.907Z",
-      "kind": "Drop",
-      "bid": null,
-      "lines": [
-        [
-          2,
-          [
-            "Dropped Sam Roush"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1435165327536173056",
-      "date": "2026-12-06T04:49:47.468Z",
+      "id": "1436963063646416896",
+      "date": "2026-12-11T03:53:21.158Z",
       "kind": "Free-agent signing",
       "bid": null,
       "lines": [
         [
-          5,
+          7,
           [
-            "Added Khalil Shakir"
+            "Added Michael Mayer",
+            "Dropped Chris Boswell"
           ]
         ]
       ]
     },
     {
-      "id": "1435165120169783296",
-      "date": "2026-12-06T04:48:58.028Z",
-      "kind": "Drop",
-      "bid": null,
-      "lines": [
-        [
-          5,
-          [
-            "Dropped Chimere Dike"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1434458178740834304",
-      "date": "2026-12-04T05:59:50.058Z",
+      "id": "1436848299708551168",
+      "date": "2026-12-10T20:17:19.302Z",
       "kind": "Free-agent signing",
       "bid": null,
-      "lines": [
-        [
-          5,
-          [
-            "Added Jordan Mason",
-            "Dropped Corey Kiner"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1434456456849022976",
-      "date": "2026-12-04T05:52:59.527Z",
-      "kind": "Free-agent signing",
-      "bid": null,
-      "lines": [
-        [
-          5,
-          [
-            "Added Chimere Dike",
-            "Dropped Malik Washington"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1433996689600970752",
-      "date": "2026-12-03T08:03:28.741Z",
-      "kind": "Waiver claim",
-      "bid": 7,
       "lines": [
         [
           6,
           [
-            "Added Davante Adams",
-            "Dropped Josh Downs"
+            "Added Fernando Mendoza",
+            "Dropped Davante Adams"
           ]
         ]
       ]
     },
     {
-      "id": "1433768976772521984",
-      "date": "2026-12-03T08:03:28.741Z",
-      "kind": "Waiver claim",
-      "bid": 8,
-      "lines": [
-        [
-          2,
-          [
-            "Added Sam Roush"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1433662786826678272",
-      "date": "2026-12-03T08:03:28.741Z",
-      "kind": "Waiver claim",
-      "bid": 23,
+      "id": "1436664881787969536",
+      "date": "2026-12-10T08:08:29.063Z",
+      "kind": "Free-agent signing",
+      "bid": null,
       "lines": [
         [
           8,
           [
-            "Added Tyler Allgeier",
-            "Dropped Konata Mumpfield"
+            "Added Woody Marks"
           ]
         ]
       ]
     },
     {
-      "id": "1433377751506644992",
-      "date": "2026-12-03T08:03:28.741Z",
-      "kind": "Waiver claim",
-      "bid": 7,
-      "lines": [
-        [
-          4,
-          [
-            "Added GB defense",
-            "Dropped NYG defense"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1433228281691250688",
-      "date": "2026-12-03T08:03:28.741Z",
-      "kind": "Waiver claim",
-      "bid": 20,
-      "lines": [
-        [
-          7,
-          [
-            "Added Cam Ward",
-            "Dropped Tyler Shough"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1433227912173060096",
-      "date": "2026-12-03T08:03:28.741Z",
-      "kind": "Waiver claim",
-      "bid": 0,
-      "lines": [
-        [
-          7,
-          [
-            "Added Chris Boswell",
-            "Dropped Denzel Boston"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1433768451331072000",
-      "date": "2026-12-02T08:19:06.228Z",
+      "id": "1436664829426294784",
+      "date": "2026-12-10T08:08:16.578Z",
       "kind": "Drop",
       "bid": null,
       "lines": [
         [
+          8,
+          [
+            "Dropped David Montgomery"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1436651025694982144",
+      "date": "2026-12-10T08:03:04.792Z",
+      "kind": "Waiver claim",
+      "bid": 16,
+      "lines": [
+        [
+          1,
+          [
+            "Added Josh Downs",
+            "Dropped Mike Gesicki"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1436628542384263168",
+      "date": "2026-12-10T08:03:04.792Z",
+      "kind": "Waiver claim",
+      "bid": 5,
+      "lines": [
+        [
+          4,
+          [
+            "Added Kaelon Black",
+            "Dropped Sam Darnold"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1436173571717103616",
+      "date": "2026-12-10T08:03:04.792Z",
+      "kind": "Waiver claim",
+      "bid": 0,
+      "lines": [
+        [
+          6,
+          [
+            "Added Pat Bryant",
+            "Dropped Chig Okonkwo"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1435915355158499328",
+      "date": "2026-12-10T08:03:04.792Z",
+      "kind": "Waiver claim",
+      "bid": 10,
+      "lines": [
+        [
+          4,
+          [
+            "Added CHI defense",
+            "Dropped GB defense"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1435881892707569664",
+      "date": "2026-12-10T08:03:04.792Z",
+      "kind": "Waiver claim",
+      "bid": 1,
+      "lines": [
+        [
           2,
           [
-            "Dropped Antonio Williams"
+            "Added Devaughn Vele"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1435880097335767040",
+      "date": "2026-12-10T08:03:04.792Z",
+      "kind": "Waiver claim",
+      "bid": 7,
+      "lines": [
+        [
+          8,
+          [
+            "Added SF defense",
+            "Dropped CIN defense"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1435880027425107968",
+      "date": "2026-12-10T08:03:04.792Z",
+      "kind": "Waiver claim",
+      "bid": 21,
+      "lines": [
+        [
+          8,
+          [
+            "Added RJ Harvey",
+            "Dropped Jalen Coker"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1435822460321689600",
+      "date": "2026-12-10T08:03:04.792Z",
+      "kind": "Waiver claim",
+      "bid": 10,
+      "lines": [
+        [
+          3,
+          [
+            "Added Devin Singletary",
+            "Dropped Kyren Williams"
           ]
         ]
       ]
