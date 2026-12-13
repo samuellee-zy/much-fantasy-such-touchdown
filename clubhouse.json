@@ -2,7 +2,7 @@
   "leagueId": "1389372443671420928",
   "season": "2026",
   "week": 13,
-  "checkedAt": "2026-12-12T04:21:19.972Z",
+  "checkedAt": "2026-12-13T03:02:51.339Z",
   "champions": [
     {
       "season": "2025",
@@ -113,6 +113,36 @@
     }
   ],
   "moves": [
+    {
+      "id": "1437509253156847616",
+      "date": "2026-12-12T16:03:42.885Z",
+      "kind": "Free-agent signing",
+      "bid": null,
+      "lines": [
+        [
+          1,
+          [
+            "Added CLE defense",
+            "Dropped HOU defense"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1436666014484942848",
+      "date": "2026-12-12T07:03:30.842Z",
+      "kind": "Waiver claim",
+      "bid": 0,
+      "lines": [
+        [
+          8,
+          [
+            "Added Jalen Coker",
+            "Dropped Colston Loveland"
+          ]
+        ]
+      ]
+    },
     {
       "id": "1436963063646416896",
       "date": "2026-12-11T03:53:21.158Z",
@@ -256,36 +286,6 @@
           [
             "Added SF defense",
             "Dropped CIN defense"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1435880027425107968",
-      "date": "2026-12-10T08:03:04.792Z",
-      "kind": "Waiver claim",
-      "bid": 21,
-      "lines": [
-        [
-          8,
-          [
-            "Added RJ Harvey",
-            "Dropped Jalen Coker"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1435822460321689600",
-      "date": "2026-12-10T08:03:04.792Z",
-      "kind": "Waiver claim",
-      "bid": 10,
-      "lines": [
-        [
-          3,
-          [
-            "Added Devin Singletary",
-            "Dropped Kyren Williams"
           ]
         ]
       ]
