@@ -2,6 +2,7 @@ import { esc } from "../html.js";
 const tabs = [
   ["home", "./", "Clubhouse"],
   ["week", "./post.html", "The Touchdown Post"],
+  ["playoffs", "./playoffs.html", "Playoffs"],
   ["season", "./season.html", "Season"],
   ["champions", "./champions.html", "Champions"],
   ["guide", "./guide.html", "League Guide"],

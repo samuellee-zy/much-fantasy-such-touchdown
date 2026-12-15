@@ -80,7 +80,7 @@ export function previewSection(f, research, notes = []) {
       ? f.upcoming
           .map((g, i) => {
             const [a, b] = g.ids.map((id) => f.teams[id]);
-            return `<article id="fixture-${fixtureKey(g)}" data-teams="${g.ids.join(" ")}" class="fixture ${i === 0 ? "featured" : ""}">${i === 0 ? '<span class="eyebrow">Game to watch</span>' : ""}<h3>${identity(a)} <span>vs.</span> ${identity(b)}</h3><p>${esc(previewHook(g, a, b, i === 0, f))}</p>${fixtureNotes(g, notes)}${scouting(g, f, research?.articles?.[fixtureKey(g)])}${ballot(g, f)}</article>`;
+            return `<article id="fixture-${fixtureKey(g)}" data-teams="${g.ids.join(" ")}" class="fixture ${i === 0 ? "featured" : ""}">${g.key ? `<a href="./playoffs.html#vs-${g.key}">${g.cup === "toilet" ? "Toilet Bowl" : "Title bracket"} · ${g.label} face-off →</a>` : i === 0 ? '<span class="eyebrow">Game to watch</span>' : ""}<h3>${identity(a)} <span>vs.</span> ${identity(b)}</h3><p>${esc(previewHook(g, a, b, i === 0, f))}</p>${fixtureNotes(g, notes)}${scouting(g, f, research?.articles?.[fixtureKey(g)])}${ballot(g, f)}</article>`;
           })
           .join("")
       : "<p>Sleeper has yet to assign the next pairings.</p>"

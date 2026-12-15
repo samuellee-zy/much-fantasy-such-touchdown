@@ -1,17 +1,21 @@
+import { postseason } from "./playoffs.js";
 import { previewLineups } from "./fixtures.js";
 import assert from "node:assert/strict";
 import { groups, ranking, total } from "./scoring.js";
 import { playerHistory, lineup, compareLineups } from "./lineups.js";
-export function buildFacts({
-  league,
-  week,
-  users,
-  rosters,
-  directory,
-  history,
-  next,
-  bracket,
-}) {
+export function buildFacts(snapshot) {
+  const {
+    league,
+    week,
+    users,
+    rosters,
+    directory,
+    history: rawHistory,
+    next,
+    bracket,
+  } = snapshot;
+  const draw = postseason(snapshot);
+  const history = draw?.played ?? rawHistory;
   const s = league.settings;
   assert.equal(rosters.length, league.total_rosters, "Incomplete roster list");
   const known = new Set(rosters.map((r) => r.roster_id));
@@ -143,7 +147,9 @@ export function buildFacts({
   }
   const nextPlayoff =
     s.playoff_week_start > 0 && week + 1 >= s.playoff_week_start;
-  const upcoming = final ? [] : groups(next, nextPlayoff, known, "Upcoming");
+  const upcoming = final
+    ? []
+    : (draw?.next ?? groups(next, nextPlayoff, known, "Upcoming"));
   // Use only completed weeks in previews, even when the next slate is already live.
   for (const g of upcoming) {
     const [a, b] = g.ids.map((id) => byId[id]);
@@ -166,7 +172,13 @@ export function buildFacts({
     g.rankSum = a.rank + b.rank;
   }
   previewLineups(upcoming, next, history, directory, slots, rosters);
-  upcoming.sort((a, b) => a.rankSum - b.rankSum || a.id - b.id);
+  upcoming.sort(
+    (a, b) =>
+      Number(a.cup === "toilet") - Number(b.cup === "toilet") ||
+      Number(b.primary === true) - Number(a.primary === true) ||
+      a.rankSum - b.rankSum ||
+      a.id - b.id,
+  );
   return {
     name: league.name,
     leagueId: league.league_id,
@@ -181,6 +193,7 @@ export function buildFacts({
     teams: byId,
     standings,
     games,
+    draw: draw?.games ?? [],
     upcoming,
   };
 }

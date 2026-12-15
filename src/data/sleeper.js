@@ -68,8 +68,8 @@ export async function fetchLeague(leagueId) {
   if (!Number.isInteger(week) || week < start || week > 18)
     throw new Error("There is no completed week to publish.");
   const playoffStart = league.settings.playoff_week_start;
-  const [users, rosters, directory, history, next, bracket] = await Promise.all(
-    [
+  const [users, rosters, directory, history, next, bracket, losersBracket] =
+    await Promise.all([
       read(path + "/users"),
       read(path + "/rosters"),
       players(),
@@ -84,7 +84,21 @@ export async function fetchLeague(leagueId) {
       playoffStart > 0 && week + 1 >= playoffStart
         ? read(path + "/winners_bracket")
         : [],
-    ],
-  );
-  return { league, week, users, rosters, directory, history, next, bracket };
+      playoffStart > 0 &&
+      week + 1 >= playoffStart &&
+      league.total_rosters - league.settings.playoff_teams > 1
+        ? read(path + "/losers_bracket")
+        : [],
+    ]);
+  return {
+    league,
+    week,
+    users,
+    rosters,
+    directory,
+    history,
+    next,
+    bracket,
+    losersBracket,
+  };
 }

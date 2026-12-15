@@ -1,96 +1,70 @@
 {
   "leagueId": "1389372443671420928",
   "season": "2026",
-  "week": 13,
-  "publishedAt": "2026-12-08T10:32:41.287Z",
+  "week": 14,
+  "publishedAt": "2026-12-15T16:58:01.513Z",
   "managers": {
     "1": {
-      "hash": "63f4160b41c27e5f0f599bf7c39aadb4d540ed110746e2d416d33317a686a978",
-      "text": "You landed 10th in weekly scoring, 56.36 points shy of Zentio. On the bench, Matthew Golden outscored Tucker Kraft by 21.90 and was eligible for the same FLEX slot. Oof, the flex call left points lounging on the bench while your weekly score booked the basement suite.",
-      "quip": "Oof, the flex call left points lounging on the bench while your weekly score booked the basement suite."
+      "hash": "024e31923c4e93d01c07e8c4e2e60554c9617ca8552c6c9362069c41307428b2",
+      "text": "prateekrai beat you by 10.12 points despite your 109.56. On the bench, Bhayshul Tuten outscored Josh Downs by 10.20 and was eligible for the same FLEX slot. Your flex decision cost you the game and left enough change for a mint.",
+      "quip": "Your flex decision cost you the game and left enough change for a mint."
     },
     "2": {
-      "hash": "c30dfdfc3747bcfcf813dda410a78812f1c9eacc7a80f4a02b38a57d8fd9728f",
-      "text": "Never Gonna Gibbs You Up beat you by 39.50 points despite your 99.36. On the bench, Dalton Kincaid outscored Stefon Diggs by 8.10 and was eligible for the same FLEX slot.",
-      "quip": ""
+      "hash": "8690ed556a12cfa249480f26a7ce5a37cc7af6664306d724f1da08b9ff8d7cec",
+      "text": "You set the league high at 171.78 and beat Zentio by 76.44. Jaxon Smith-Njigba led your starters with 42.10 points from the WR slot. Save the receipt in case the rematch comes with a return policy.",
+      "quip": "Save the receipt in case the rematch comes with a return policy."
     },
     "3": {
-      "hash": "4cef4fee487fcab5d5a46fc23a79e68b4ab0148927711e5ed5508469146a46fc",
-      "text": "You landed 9th in weekly scoring, 86.06 points shy of prateekrai. On the bench, Xavier Hutchinson outscored Chris Olave by 10.40 and was eligible for the same WR slot. Leaving those points parked at wide receiver made your lineup look like it was actively avoiding help.",
-      "quip": "Leaving those points parked at wide receiver made your lineup look like it was actively avoiding help."
+      "hash": "be447b729864b24f87bc9c653840ac19a203de6e778fd1b3525e9a0790a0d13d",
+      "text": "CashCab2 beat you by 8.12 points despite your 128.82. On the bench, Tre Tucker outscored Chris Rodriguez Jr. by 19.70 and was eligible for the same FLEX slot. Your bench just filed a perfectly reasonable claim for the title belt.",
+      "quip": "Your bench just filed a perfectly reasonable claim for the title belt."
     },
     "4": {
-      "hash": "a3c910ff1e41e3a137f0ab0223bfb6422d5ba7477bdf4e951f69df2269d72beb",
-      "text": "A 26.88-point win over Cooked by Flowers puts your 140.38 in the books. On the bench, Brock Purdy outscored Sam Darnold by 30.04 and was eligible for the same QB slot. Meanwhile, your quarterback bench turned lineup management into a weekly puzzle with the answer circled in red.",
-      "quip": "Meanwhile, your quarterback bench turned lineup management into a weekly puzzle with the answer circled in red."
+      "hash": "57076598dfb1d8bcd82ff6d822490236de7e5c29130ca58af06a3eea1fa7def3",
+      "text": "Your 115.38 would have beaten 3 other teams, but I love land put the win 12.20 points out of reach. On the bench, Isaiah Likely outscored George Kittle by 8.60 and was eligible for the same TE slot. Even the better tight end call would have left you asking for a recount.",
+      "quip": "Even the better tight end call would have left you asking for a recount."
     },
     "5": {
-      "hash": "184efca006fb36742f4cc3f4de0903a79aefd159a507e9408b35908811650e9f",
-      "text": "You finished 7th in weekly scoring and took the matchup by 56.36. Kirk Cousins and CeeDee Lamb put up 47.58 between them. Fine, that pairing did the heavy lifting while the rest of the lineup contributed decorative numbers.",
-      "quip": "Fine, that pairing did the heavy lifting while the rest of the lineup contributed decorative numbers."
+      "hash": "8ac477fc35049c8b6b9e459fac9086e885025e2318614f34412cf24eb4cce1d2",
+      "text": "KINCAID IS A BUM beat you by 76.44 points despite your 95.34. Travis Kelce and Jonathan Taylor put up 45.50 between them. Your best duo did the heavy lifting and the rest held the door.",
+      "quip": "Your best duo did the heavy lifting and the rest held the door."
     },
     "6": {
-      "hash": "c62a1d709f5ba4712cf2b465be14c5e7290c41e3d98c3cce7e07b30923bbfe80",
-      "text": "A 39.50-point win over KINCAID IS A BUM puts your 138.86 in the books. Rome Odunze and Jahmyr Gibbs put up 53.40 between them. Together, your stars piled up points like the rest of your lineup was just there to hold their coats.",
-      "quip": "Together, your stars piled up points like the rest of your lineup was just there to hold their coats."
+      "hash": "a982939134f84e25fb07c11edbbbb0d3d2c7d0f99990f91c92035e3a697ed0d8",
+      "text": "You landed 10th in weekly scoring, 39.70 points shy of Cooked by Flowers. On the bench, Jakobi Meyers outscored Rome Odunze by 13.50 and was eligible for the same FLEX slot. Excellent timing on the dress rehearsal for a bye.",
+      "quip": "Excellent timing on the dress rehearsal for a bye."
     },
     "7": {
-      "hash": "8a02e2519576bbf2150cb871474f04f7ce11a410d76c2ebf1fe34cc817471796",
-      "text": "Your 113.50 would have beaten 4 other teams, but Love thy Nabers put the win 26.88 points out of reach. On the bench, DK Metcalf outscored Jameson Williams by 6.50 and was eligible for the same WR slot. DK on the bench turned a close-to-competitive week into a masterclass in sitting on your options.",
-      "quip": "DK on the bench turned a close-to-competitive week into a masterclass in sitting on your options."
+      "hash": "0b8c3f630ac212e3eab7e5d8a7ada5f898e513b7b571efe0ce5ec80a454261ea",
+      "text": "A 39.70-point win over Never Gonna Gibbs You Up puts your 126.44 in the books. Jameson Williams and James Cook III put up 58.20 between them. You waited until the banquet was over to start cooking.",
+      "quip": "You waited until the banquet was over to start cooking."
     },
     "8": {
-      "hash": "c20a2438b7a21ddfcd3de3b8b128ac38bb62ef0babd64126bbf9ff16c6641c86",
-      "text": "CashCab2 beat you by 6.64 points despite your 118.44. On the bench, KC Concepcion Jr. outscored Jalen Coker by 15.40 and was eligible for the same FLEX slot.",
-      "quip": ""
+      "hash": "9b0fb1c05e3adf52a0c717849f88fdc21a8e3c12ece105d35df7ef9329c233b2",
+      "text": "You finished 4th in weekly scoring and took the matchup by 12.20. Drake London led your starters with 26.60 points from the WR slot. Your quarterback debate looks much more sophisticated after a win.",
+      "quip": "Your quarterback debate looks much more sophisticated after a win."
     },
     "9": {
-      "hash": "ba7c8059c7fb8f883bcc4dcff4f1498d374bea62ca9b83b9be6a605ff2b213a7",
-      "text": "You finished 4th in weekly scoring and took the matchup by 6.64. Josh Allen and Keenan Allen put up 49.58 between them.",
-      "quip": ""
+      "hash": "820ca215e13936dda37f2cee2f09f4ddc16267113c8e95f5a8ab919d587299ed",
+      "text": "An 8.12-point win over rngbot1 puts your 136.94 in the books. Josh Allen and Chase Brown put up 64.14 between them. Nice getaway until you remember how close the other bench came to catching you.",
+      "quip": "Nice getaway until you remember how close the other bench came to catching you."
     },
     "10": {
-      "hash": "11d0b8fd3e0b93741fb9a8de64d217ce0c91856cb59a849528e843fc7938ba0c",
-      "text": "You set the league high at 146.86 and beat rngbot1 by 86.06. Justin Jefferson led your starters with 40.90 points from the WR slot.",
-      "quip": ""
+      "hash": "1c15bc7ef6dbb0bd3b0ceead6e39815b9da5df9453e4da13f2c871b0ece0fad5",
+      "text": "You finished 6th in weekly scoring and took the matchup by 10.12. Tony Pollard led your starters with 24.80 points from the RB slot. Your bench tried to make the win comfortable and you declined.",
+      "quip": "Your bench tried to make the win comfortable and you declined."
     }
   },
   "notebook": [
     {
-      "playerId": "6794",
-      "url": "https://www.nfl.com/news/2026-nfl-season-week-13-what-we-learned-from-sunday-s-games",
-      "date": "2026-12-06",
-      "evidence": "finishing with 219 yards and a touchdown in Week 13."
-    },
-    {
-      "playerId": "6804",
-      "url": "https://www.packers.com/news/packers-saints-in-game-updates-week-13-2026",
-      "date": "2026-12-06",
-      "evidence": "QB Jordan Love finished 19-of-31 for 344 yards with three TDs, one INT"
+      "playerId": "4984",
+      "url": "https://www.buffalobills.com/news/bills-40-packers-37-final-score-recap-highlights",
+      "date": "2026-12-14",
+      "evidence": "Allen finishing his night 28-for-34 passing with 256 yards and four touchdowns."
     }
   ],
   "previewResearch": {
-    "checkedOn": "2026-12-08",
+    "checkedOn": "2026-12-15",
     "articles": {}
-  },
-  "fixtureNotes": [
-    {
-      "text": "Kansas City at Cincinnati now kicks off at 1 p.m. ET on Sunday, December 13. Lineups for those players lock at the earlier kickoff.",
-      "source": "NFL Communications",
-      "date": "2026-12-01",
-      "url": "https://media.nfl.com/news-and-releases/week-14-schedule-change--chiefs-bengals-to-1-p-m--et",
-      "playerIds": [
-        "KC",
-        "CIN",
-        "4046",
-        "6770",
-        "7564",
-        "9224",
-        "7839",
-        "10229",
-        "1466",
-        "4993"
-      ]
-    }
-  ]
+  }
 }

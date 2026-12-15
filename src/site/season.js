@@ -35,7 +35,10 @@ function trend(data, mode) {
   );
   const inside = data.teams.find((t) => last.lines[t.id].rank === data.cutoff);
   let copy;
-  if (race && inside && chasing) {
+  if (race && last.week === data.playoffStart - 1)
+    copy =
+      "Final regular-season ranks include all teams. The championship draw is limited to teams in the pot.";
+  else if (race && inside && chasing) {
     const a = last.lines[inside.id],
       b = last.lines[chasing.id];
     copy = `${inside.name} holds ${ordinal(a.rank)} at ${record(a)}. ${chasing.name} sits just below the cut at ${record(b)}.`;

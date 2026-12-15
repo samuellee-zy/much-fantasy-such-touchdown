@@ -1,3 +1,4 @@
+import { mascot, sprites } from "./components/mascots.js";
 import { existsSync } from "node:fs";
 import { esc } from "./html.js";
 import { ordinal, points, record } from "../analysis/format.js";
@@ -9,9 +10,9 @@ const teamLink = (team) =>
 const api = (id) =>
   "https://api.sleeper.app/v1/league/" + encodeURIComponent(id);
 
-function page(f, tab, title, description, content) {
+export function page(f, tab, title, description, content) {
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · ${esc(f.name)}</title><meta property="og:title" content="${esc(title)} · ${esc(f.name)}"><meta name="description" content="${esc(description)}"><meta property="og:description" content="${esc(description)}"><meta name="theme-color" content="#163e32"><link rel="stylesheet" href="./assets/paper.css"><link rel="stylesheet" href="./assets/club.css">${tab === "home" ? '<script src="./assets/js/legacy-links.js"></script>' : ""}</head><body>${clubHeader(f, tab)}<main class="club-main wrap" id="main">${content}</main><footer><div class="wrap"><b>${esc(f.name)}</b><a href="https://sleeper.com/leagues/${encodeURIComponent(f.leagueId)}">League on Sleeper ↗</a></div></footer></body></html>\n`;
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · ${esc(f.name)}</title><meta property="og:title" content="${esc(title)} · ${esc(f.name)}"><meta name="description" content="${esc(description)}"><meta property="og:description" content="${esc(description)}"><meta name="theme-color" content="#163e32"><link rel="stylesheet" href="./assets/paper.css"><link rel="stylesheet" href="./assets/club.css">${tab === "playoffs" ? '<link rel="stylesheet" href="./assets/playoffs.css"><script type="module" src="./assets/js/playoffs.js"></script>' : ""}${tab === "home" ? '<script src="./assets/js/legacy-links.js"></script>' : ""}</head><body>${clubHeader(f, tab)}<main class="club-main wrap" id="main">${content}</main><footer><div class="wrap"><b>${esc(f.name)}</b><a href="https://sleeper.com/leagues/${encodeURIComponent(f.leagueId)}">League on Sleeper ↗</a></div></footer></body></html>\n`;
 }
 
 function table(headings, body, caption) {
@@ -20,7 +21,7 @@ function table(headings, body, caption) {
 
 function cutoff(f) {
   const teams = f.standings.slice(Math.max(0, f.cutoff - 3), f.cutoff + 2);
-  return `<aside class="cutoff"><h2>Playoff cutoff</h2><p>Standings through Week ${f.week}</p>${table(["Rank", "Team", "W–L", "PF"], teams.map((t) => `<tr${t.rank === f.cutoff ? ' class="cut-line"' : ""}><td>${t.rank}</td><th scope="row">${teamLink(t)}</th><td>${record(t)}</td><td>${points(t.pf)}</td></tr>`).join(""), "Standings around the final playoff place")}<p>Top ${f.cutoff} qualify. PF = points for.</p><div class="cut-links"><a href="./season.html#race">Full standings →</a><a href="./guide.html#tiebreaks">Tiebreak rule →</a></div></aside>`;
+  return `<aside class="cutoff"><h2>Playoff cutoff</h2><p>Standings through Week ${f.week}</p>${table(["Rank", "Team", "W–L", "PF"], teams.map((t) => `<tr${t.rank === f.cutoff ? ' class="cut-line"' : ""}><td>${t.rank}</td><th scope="row">${teamLink(t)}</th><td>${record(t)}</td><td>${points(t.pf)}</td></tr>`).join(""), "Standings around the final playoff place")}<p>Only teams in the pot qualify. PF = points for.</p><div class="cut-links"><a href="./season.html#race">Full standings →</a><a href="./guide.html#tiebreaks">Tiebreak rule →</a></div></aside>`;
 }
 
 function raceLead(f, league) {
@@ -42,7 +43,7 @@ function raceLead(f, league) {
   const headline = bubble
     ? "The race for the last spot."
     : "The matchup to watch.";
-  let stakes = `${esc(pair[0].name)} meets ${esc(pair[1].name)} in Week ${f.week + 1}. The top ${f.cutoff} advance to the playoffs.`;
+  let stakes = `${esc(pair[0].name)} meets ${esc(pair[1].name)} in Week ${f.week + 1}. Only teams in the pot qualify for the championship.`;
   if (bubble) {
     const tied = record(inside) === record(outside);
     const setting = finalWeek ? "the regular-season finale" : "this week";
@@ -53,21 +54,32 @@ function raceLead(f, league) {
   return `<section class="race-lead"><div class="race-copy"><h1>${bubble && finalWeek ? "One spot on the line." : headline}</h1><p>${stakes}</p></div><div class="match-poster"><img src="./assets/rivalry.webp" width="1200" height="800" alt="" fetchpriority="high"><div class="poster-teams">${pair.map((t) => `<div>${avatar(t)}<div><a href="./post.html#manager-${t.id}">${esc(t.name)}</a><small>${ordinal(t.rank)} place · ${record(t)}</small></div></div>`).join('<span class="vs">vs</span>')}</div></div></section>`;
 }
 
-function playoffLead(f, bracket, data) {
+function playoffLead(f, data) {
   const entry = data.champions.find((c) => c.leagueId === f.leagueId);
+  const bracket =
+    '<a class="full-draw" href="./playoffs.html">The playoff bracket →</a>';
+  const games = f.upcoming.filter((g) => g.key);
   if (entry)
-    return `<section class="postseason-lead"><p class="club-kicker">${f.season} champion</p><h1>${esc(entry.winner.name)} takes the title.</h1><p>${esc(entry.winner.name)} defeated ${esc(entry.runnerUp.name)}, ${points(entry.winnerScore)}–${points(entry.runnerUpScore)}.</p><a href="./champions.html#season-${entry.season}">See the championship lineup →</a></section>`;
-  const rounds = Map.groupBy(
-    bracket.filter((g) => !g.p || g.p === 1),
-    (g) => g.r,
-  );
-  const side = (g, key) =>
-    f.teams[g[key]]
-      ? teamLink(f.teams[g[key]])
-      : g[key + "_from"]?.w
-        ? "Winner of game " + g[key + "_from"].w
-        : "Awaiting seed";
-  return `<section class="postseason-lead"><p class="club-kicker">${f.season} postseason</p><h1>The playoff bracket.</h1>${[...rounds].map(([round, games]) => `<h3>Round ${round}</h3><ul>${games.map((g) => `<li>Game ${g.m} · ${side(g, "t1")} vs ${side(g, "t2")}${g.w ? " · Winner: " + teamLink(f.teams[g.w]) : ""}</li>`).join("")}</ul>`).join("") || "<p>Sleeper is setting the bracket.</p>"}</section>`;
+    return `<section class="postseason-lead"><h1>${esc(entry.winner.name)} takes the title.</h1><p>${esc(entry.winner.name)} defeated ${esc(entry.runnerUp.name)}, ${points(entry.winnerScore)}–${points(entry.runnerUpScore)}.</p><div class="entry-links"><a href="./champions.html#season-${entry.season}">See the championship lineup →</a>${bracket}</div></section>`;
+  if (!games.length) return `<section><h1>Playoffs</h1>${bracket}</section>`;
+  const current = games[0];
+  const byes = f.draw
+    .filter((g) => g.cup === "title" && g.r === 2 && g.primary)
+    .flatMap((g) => g.ids.filter((id, i) => id && !g.sources[i]));
+  const names = byes.map((id) => esc(f.teams[id].name)).join(" and ");
+  const detail =
+    current.label === "Quarterfinals" && names
+      ? `${names} have first-round byes.`
+      : current.label === "Semifinals"
+        ? "Two wins from the title. The Toilet Bowl settles last place this week."
+        : "One game decides the title.";
+  const list = (cup, label) => {
+    const ties = games.filter((g) => g.cup === cup && g.primary);
+    if (!ties.length) return "";
+    return `<h2>${label}</h2>${ties.map((g) => `<a class="bill" href="./playoffs.html#vs-${g.key}">${g.ids.map((id) => `<span>${mascot(id)}${esc(f.teams[id].name)}</span>`).join("<em>vs</em>")}</a>`).join("")}`;
+  };
+  const other = games.filter((g) => !g.primary);
+  return `${sprites()}<div class="lead-grid"><section class="postseason-lead"><h1>${current.label}.</h1><p>${detail}</p><img class="draw-print" src="./assets/rivalry.webp" width="1200" height="800" alt="">${bracket}</section><section class="fight-bill">${list("title", current.label === "Championship" ? "Title game" : "Championship")}${list("toilet", "Toilet Bowl")}${other.map((g) => `<a class="minor-game" href="./playoffs.html#vs-${g.key}">${g.label} · ${g.ids.map((id) => esc(f.teams[id].name)).join(" vs ")}</a>`).join("")}</section></div>`;
 }
 
 function slate(f) {
@@ -107,7 +119,7 @@ export function renderClubhouse(f, issue, snapshot, data) {
     playoff
       ? "The league playoff bracket and championship results."
       : "The playoff cutoff, upcoming slate and latest roster moves.",
-    `<div class="club-dateline"><span>${esc(f.season)} season · ${f.final ? "Season finale" : "Week " + (f.week + 1)}</span>${directory}</div><div class="lead-grid">${playoff ? playoffLead(f, snapshot.bracket, data) : raceLead(f, snapshot.league)}${cutoff(f)}</div><div class="freshness"><span>Data checked ${dateLabel(data.checkedAt, true)}</span><a href="./post.html">The Touchdown Post · Week ${issue.week} · Edition published ${dateLabel(issue.publishedAt)}</a></div><div class="club-columns">${!f.final ? slate(f) : ""}${moves(data, f.teams)}</div>`,
+    `<div class="club-dateline"><span>${esc(f.season)} season · ${f.final ? "Season finale" : "Week " + (f.week + 1)}</span>${directory}</div>${playoff ? playoffLead(f, data) : `<div class="lead-grid">${raceLead(f, snapshot.league)}${cutoff(f)}</div>`}<div class="freshness"><span>Data checked ${dateLabel(data.checkedAt, true)}</span><a href="./post.html">The Touchdown Post · Week ${issue.week} · Edition published ${dateLabel(issue.publishedAt)}</a></div><div class="club-columns">${playoff ? `<section class="slate"><div class="club-heading"><h2>Week ${issue.week} in the Post</h2></div><p><a href="./post.html#recap">Read the results and manager reports →</a></p><p><a href="./season.html#race">Regular-season standings →</a></p><p><a href="./playoffs.html#toilet">Toilet Bowl bracket →</a></p></section>` : !f.final ? slate(f) : ""}${moves(data, f.teams)}</div>`,
   );
 }
 
@@ -187,6 +199,6 @@ export function renderGuide(f, league) {
     "guide",
     "League Guide",
     "League lineup, scoring, waiver, trade and playoff rules.",
-    `<div class="club-page-title"><h1>League Guide</h1><p>Rules for the ${esc(f.season)} season</p></div><div class="guide-rules">${rule("Lineup slots", `<div class="slots">${slots}</div><p>FLEX accepts a running back, wide receiver or tight end.</p>`)}${rule("Scoring", `<p>${score.rec === 1 ? "Full PPR" : esc(score.rec) + " PPR"} · ${score.rec} point per reception. A passing touchdown earns ${score.pass_td} points. Rushing and receiving touchdowns earn ${score.rush_td} and ${score.rec_td} points respectively.</p>`)}${rule("Waivers", `<p>${waiver} Weekly claims clear on ${day}. Dropped players are subject to a ${s.waiver_clear_days}-day waiver period.</p>`)}${rule("Trade deadline", `<p>${s.trade_deadline ? "Week " + s.trade_deadline + " is the final week for trades." : "The league has no trade deadline."}</p>`)}${rule("Playoff qualification", `<p>The top ${s.playoff_teams} teams advance after Week ${s.playoff_week_start - 1}. The playoffs start in Week ${s.playoff_week_start}.</p>`)}${rule("Tiebreaks", '<p>Rank teams by regular-season record, then total points for, then higher points against. If all three are tied, Sleeper uses a coin flip unless the commissioner sets custom seeds. A tied playoff game goes to the higher seed.</p><a href="https://support.sleeper.com/en/articles/4238872-can-i-set-tiebreakers">Sleeper’s tiebreak rules ↗</a>', "tiebreaks")}${rule("Commissioner notes", '<p><time datetime="2026-12-08">8 Dec 2026</time> · The commissioner confirmed 2025 as the inaugural season. No house-rule exceptions have been recorded.</p>')}<p><a href="${api(f.leagueId)}">League settings on Sleeper ↗</a></p></div>`,
+    `<div class="club-page-title"><h1>League Guide</h1><p>Rules for the ${esc(f.season)} season</p></div><div class="guide-rules">${rule("Lineup slots", `<div class="slots">${slots}</div><p>FLEX accepts a running back, wide receiver or tight end.</p>`)}${rule("Scoring", `<p>${score.rec === 1 ? "Full PPR" : esc(score.rec) + " PPR"} · ${score.rec} point per reception. A passing touchdown earns ${score.pass_td} points. Rushing and receiving touchdowns earn ${score.rush_td} and ${score.rec_td} points respectively.</p>`)}${rule("Waivers", `<p>${waiver} Weekly claims clear on ${day}. Dropped players are subject to a ${s.waiver_clear_days}-day waiver period.</p>`)}${rule("Trade deadline", `<p>${s.trade_deadline ? "Week " + s.trade_deadline + " is the final week for trades." : "The league has no trade deadline."}</p>`)}${rule("Playoff qualification", `<p>Only teams participating in the pot qualify for the championship playoffs. The commissioner sets the ${s.playoff_teams}-team draw on Sleeper after Week ${s.playoff_week_start - 1}. The regular-season standings keep every team in its earned place.</p><p>Play begins in Week ${s.playoff_week_start}. Championship winners advance toward the title. In the Toilet Bowl the losers advance, and the final loser finishes last.</p><a href="./playoffs.html">See both brackets →</a>`, "qualification")}${rule("Tiebreaks", '<p>Rank teams by regular-season record, then total points for, then higher points against. If all three are tied, Sleeper uses a coin flip unless the commissioner sets custom seeds. A tied playoff game goes to the higher seed.</p><a href="https://support.sleeper.com/en/articles/4238872-can-i-set-tiebreakers">Sleeper’s tiebreak rules ↗</a>', "tiebreaks")}${rule("Commissioner notes", '<p><time datetime="2026-12-08">8 Dec 2026</time> · The commissioner confirmed 2025 as the inaugural season.</p>')}<p><a href="${api(f.leagueId)}">League settings on Sleeper ↗</a></p></div>`,
   );
 }

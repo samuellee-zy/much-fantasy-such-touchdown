@@ -42,7 +42,7 @@ export function roundTable(data, index, mode) {
                   : "T";
             })
             .join(" ");
-          return `<tr${i === data.cutoff && i > 0 ? ' class="cut-line"' : ""}><td>${lines[t.id].rank}</td><th scope="row">${teamLink(t)}</th><td>${record(lines[t.id])}</td><td>${form}</td><td>${points(lines[t.id].pf)}</td></tr>`;
+          return `<tr${data.rounds.at(-1).week !== data.playoffStart - 1 && i === data.cutoff && i > 0 ? ' class="cut-line"' : ""}><td>${lines[t.id].rank}</td><th scope="row">${teamLink(t)}</th><td>${record(lines[t.id])}</td><td>${form}</td><td>${points(lines[t.id].pf)}</td></tr>`;
         })
         .join("")}</tbody></table>`;
   }

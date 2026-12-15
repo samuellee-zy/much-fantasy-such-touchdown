@@ -25,9 +25,12 @@ export function championship(
   const [winner, runnerUp] = [final.w, final.l].map((id) =>
     rows.find((row) => row.roster_id === id),
   );
+  // Commissioner edits can leave the weekly matchup IDs stale. The
+  // first-place game identifies the two roster rows to score.
+  assert.ok(winner && runnerUp, "Missing title-game roster");
   assert.ok(
-    winner?.matchup_id != null && winner.matchup_id === runnerUp?.matchup_id,
-    "Title-game pairing mismatch",
+    total(winner) >= total(runnerUp),
+    "Title score disagrees with bracket",
   );
   const identity = (id) => {
     const saved = [previous?.winner, previous?.runnerUp].find(

@@ -1,3 +1,4 @@
+import { renderPlayoffs } from "./site/playoffs.js";
 import { buildSeason } from "./analysis/season.js";
 import { clubhouseData } from "./data/clubhouse.js";
 import {
@@ -19,6 +20,7 @@ export async function publicFiles(
   const season = buildSeason(snapshot, facts);
   return {
     "docs/index.html": renderClubhouse(facts, issue, snapshot, data),
+    "docs/playoffs.html": renderPlayoffs(facts, snapshot, data, season),
     "docs/season.html": renderSeason(
       { ...facts, checkedAt: data.checkedAt },
       issue,
