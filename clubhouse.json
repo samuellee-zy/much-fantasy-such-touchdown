@@ -2,7 +2,7 @@
   "leagueId": "1389372443671420928",
   "season": "2026",
   "week": 14,
-  "checkedAt": "2026-12-17T17:15:42.664Z",
+  "checkedAt": "2026-12-18T16:50:46.095Z",
   "champions": [
     {
       "season": "2025",
@@ -113,6 +113,51 @@
     }
   ],
   "moves": [
+    {
+      "id": "1439635533205610496",
+      "date": "2026-12-18T12:52:47.553Z",
+      "kind": "Free-agent signing",
+      "bid": null,
+      "lines": [
+        [
+          8,
+          [
+            "Added RJ Harvey",
+            "Dropped Raheim Sanders"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1439467958526025728",
+      "date": "2026-12-18T01:46:54.635Z",
+      "kind": "Free-agent signing",
+      "bid": null,
+      "lines": [
+        [
+          1,
+          [
+            "Added Tommy Tremble",
+            "Dropped Pat Freiermuth"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1439396479125946368",
+      "date": "2026-12-17T21:02:52.618Z",
+      "kind": "Free-agent signing",
+      "bid": null,
+      "lines": [
+        [
+          6,
+          [
+            "Added Justin Herbert",
+            "Dropped J.J. McCarthy"
+          ]
+        ]
+      ]
+    },
     {
       "id": "1439237163068719104",
       "date": "2026-12-17T10:29:48.710Z",
@@ -244,48 +289,6 @@
           [
             "Added SEA defense",
             "Dropped KC defense"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1437698803346976768",
-      "date": "2026-12-13T04:36:55.171Z",
-      "kind": "Free-agent signing",
-      "bid": null,
-      "lines": [
-        [
-          9,
-          [
-            "Added Kyren Williams"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1437698675731099648",
-      "date": "2026-12-13T04:36:24.745Z",
-      "kind": "Drop",
-      "bid": null,
-      "lines": [
-        [
-          9,
-          [
-            "Dropped Pat Freiermuth"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1437696255475093504",
-      "date": "2026-12-13T04:26:47.711Z",
-      "kind": "Drop",
-      "bid": null,
-      "lines": [
-        [
-          9,
-          [
-            "Dropped Quinshon Judkins"
           ]
         ]
       ]
