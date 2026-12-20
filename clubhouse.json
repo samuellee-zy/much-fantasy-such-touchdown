@@ -2,7 +2,7 @@
   "leagueId": "1389372443671420928",
   "season": "2026",
   "week": 14,
-  "checkedAt": "2026-12-19T15:57:22.880Z",
+  "checkedAt": "2026-12-20T16:14:23.641Z",
   "champions": [
     {
       "season": "2025",
@@ -113,6 +113,21 @@
     }
   ],
   "moves": [
+    {
+      "id": "1440199509924667392",
+      "date": "2026-12-20T11:53:13.336Z",
+      "kind": "Waiver claim",
+      "bid": 0,
+      "lines": [
+        [
+          8,
+          [
+            "Added Raheim Sanders",
+            "Dropped Dylan Sampson"
+          ]
+        ]
+      ]
+    },
     {
       "id": "1439635533205610496",
       "date": "2026-12-18T12:52:47.553Z",
@@ -274,21 +289,6 @@
           [
             "Added Raheim Sanders",
             "Dropped Woody Marks"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1437699743726723072",
-      "date": "2026-12-13T04:40:39.375Z",
-      "kind": "Free-agent signing",
-      "bid": null,
-      "lines": [
-        [
-          9,
-          [
-            "Added SEA defense",
-            "Dropped KC defense"
           ]
         ]
       ]
