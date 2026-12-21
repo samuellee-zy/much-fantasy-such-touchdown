@@ -2,7 +2,7 @@
   "leagueId": "1389372443671420928",
   "season": "2026",
   "week": 14,
-  "checkedAt": "2026-12-20T16:14:23.641Z",
+  "checkedAt": "2026-12-21T20:20:23.790Z",
   "champions": [
     {
       "season": "2025",
@@ -113,6 +113,36 @@
     }
   ],
   "moves": [
+    {
+      "id": "1440436079609004032",
+      "date": "2026-12-20T17:53:52.688Z",
+      "kind": "Free-agent signing",
+      "bid": null,
+      "lines": [
+        [
+          1,
+          [
+            "Added Jason Sanders",
+            "Dropped Jordyn Tyson"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1440435281672040448",
+      "date": "2026-12-20T17:50:42.445Z",
+      "kind": "Free-agent signing",
+      "bid": null,
+      "lines": [
+        [
+          1,
+          [
+            "Added Anthony Richardson Sr.",
+            "Dropped C.J. Stroud"
+          ]
+        ]
+      ]
+    },
     {
       "id": "1440199509924667392",
       "date": "2026-12-20T11:53:13.336Z",
@@ -259,36 +289,6 @@
           [
             "Added Davante Adams",
             "Dropped Kaelon Black"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1438346592284336128",
-      "date": "2026-12-17T08:02:47.627Z",
-      "kind": "Waiver claim",
-      "bid": 5,
-      "lines": [
-        [
-          6,
-          [
-            "Added Matt Gay",
-            "Dropped Chase McLaughlin"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1437951346094403584",
-      "date": "2026-12-17T08:02:47.627Z",
-      "kind": "Waiver claim",
-      "bid": 0,
-      "lines": [
-        [
-          8,
-          [
-            "Added Raheim Sanders",
-            "Dropped Woody Marks"
           ]
         ]
       ]
