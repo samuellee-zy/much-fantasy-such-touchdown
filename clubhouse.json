@@ -2,7 +2,7 @@
   "leagueId": "1389372443671420928",
   "season": "2026",
   "week": 15,
-  "checkedAt": "2026-12-24T00:09:56.657Z",
+  "checkedAt": "2026-12-24T17:50:05.059Z",
   "champions": [
     {
       "season": "2025",
@@ -114,6 +114,96 @@
   ],
   "moves": [
     {
+      "id": "1441739614325850112",
+      "date": "2026-12-24T08:13:39.583Z",
+      "kind": "Free-agent signing",
+      "bid": null,
+      "lines": [
+        [
+          8,
+          [
+            "Added Colston Loveland",
+            "Dropped Raheim Sanders"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1441729948451627008",
+      "date": "2026-12-24T08:03:01.856Z",
+      "kind": "Waiver claim",
+      "bid": 0,
+      "lines": [
+        [
+          6,
+          [
+            "Added NO defense",
+            "Dropped Jakobi Meyers"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1441611578863521792",
+      "date": "2026-12-24T08:03:01.856Z",
+      "kind": "Waiver claim",
+      "bid": 0,
+      "lines": [
+        [
+          8,
+          [
+            "Added Jason Myers",
+            "Dropped Drew Stevens"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1441061600361476096",
+      "date": "2026-12-24T08:03:01.856Z",
+      "kind": "Waiver claim",
+      "bid": 0,
+      "lines": [
+        [
+          3,
+          [
+            "Added Jordan Addison",
+            "Dropped Brandon Aubrey"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1441061119132184576",
+      "date": "2026-12-24T08:03:01.856Z",
+      "kind": "Waiver claim",
+      "bid": 20,
+      "lines": [
+        [
+          3,
+          [
+            "Added Emanuel Wilson",
+            "Dropped Devin Singletary"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1440480559162744832",
+      "date": "2026-12-24T08:03:01.856Z",
+      "kind": "Waiver claim",
+      "bid": 10,
+      "lines": [
+        [
+          4,
+          [
+            "Added HOU defense",
+            "Dropped CIN defense"
+          ]
+        ]
+      ]
+    },
+    {
       "id": "1440436079609004032",
       "date": "2026-12-20T17:53:52.688Z",
       "kind": "Free-agent signing",
@@ -199,96 +289,6 @@
           [
             "Added Justin Herbert",
             "Dropped J.J. McCarthy"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1439237163068719104",
-      "date": "2026-12-17T10:29:48.710Z",
-      "kind": "Free-agent signing",
-      "bid": null,
-      "lines": [
-        [
-          3,
-          [
-            "Added Justice Hill",
-            "Dropped Chris Rodriguez Jr."
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1439171640951853056",
-      "date": "2026-12-17T08:02:47.627Z",
-      "kind": "Waiver claim",
-      "bid": 2,
-      "lines": [
-        [
-          1,
-          [
-            "Added Pat Freiermuth",
-            "Dropped Tucker Kraft"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1439171326735548416",
-      "date": "2026-12-17T08:02:47.627Z",
-      "kind": "Waiver claim",
-      "bid": 5,
-      "lines": [
-        [
-          1,
-          [
-            "Added Sean Tucker",
-            "Dropped Brandon Aiyuk"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1439025099117195264",
-      "date": "2026-12-17T08:02:47.627Z",
-      "kind": "Waiver claim",
-      "bid": 0,
-      "lines": [
-        [
-          6,
-          [
-            "Added J.J. McCarthy",
-            "Dropped Fernando Mendoza"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1438542527002066944",
-      "date": "2026-12-17T08:02:47.627Z",
-      "kind": "Waiver claim",
-      "bid": 4,
-      "lines": [
-        [
-          4,
-          [
-            "Added CIN defense",
-            "Dropped CHI defense"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1438536979347177472",
-      "date": "2026-12-17T08:02:47.627Z",
-      "kind": "Waiver claim",
-      "bid": 16,
-      "lines": [
-        [
-          4,
-          [
-            "Added Davante Adams",
-            "Dropped Kaelon Black"
           ]
         ]
       ]
