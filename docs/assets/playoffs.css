@@ -172,7 +172,7 @@
   font-size: 0.94rem;
   text-align: right;
 }
-.scored.won {
+.scored[data-outcome="win"] {
   background: #eaf3cb;
 }
 .open-side {
@@ -343,6 +343,8 @@ html:has(#arcade[open]) {
   overflow: hidden;
 }
 #arcade {
+  /* Opening a shared #vs-… link scrolls the article into this dialog. */
+  scroll-padding-top: 80px;
   width: 100%;
   height: 100%;
   max-width: none;
@@ -752,19 +754,19 @@ html:has(#arcade[open]) {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .enter .arena:before {
+  .enter .arena:not(.settled):before {
     animation: split 0.45s ease-out both;
   }
-  .enter .fighter .mascot {
+  .enter .fighter:not([data-outcome]) .mascot {
     animation: charge 0.72s cubic-bezier(0.28, 0.42, 0.25, 1) both;
   }
-  .enter .fighter strong {
+  .enter .fighter:not([data-outcome]) strong {
     animation: slide 0.48s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .enter .burst {
     animation: impact 0.58s 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  .enter .fight-data {
+  .enter .arena:not(.settled) + .fight-data {
     animation: stats 0.48s 0.92s ease-out both;
   }
 }
@@ -810,5 +812,327 @@ html:has(#arcade[open]) {
   from {
     opacity: 0;
     transform: translateY(16px);
+  }
+}
+
+.draw-nav .board-link {
+  margin-left: auto;
+  color: var(--club-orange);
+}
+.scored[data-outcome="win"] small {
+  color: var(--club-deep);
+}
+.scored[data-outcome="loss"] {
+  background: #fbefe4;
+}
+.scored .box-score {
+  text-decoration: none;
+}
+.box-score:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+.routes:not(:empty) {
+  padding: 15px 0;
+  border-bottom: 1px solid #39465a;
+  justify-content: space-evenly;
+  font-size: 0.92rem;
+  text-align: center;
+}
+.turning-point {
+  max-width: 66ch;
+  margin: 0 auto;
+  text-align: center;
+  line-height: 1.5;
+}
+.settled {
+  --winner-field: #10655d;
+  --loser-field: #913d2c;
+  background: var(--winner-field);
+}
+.settled:before {
+  background: var(--loser-field);
+}
+.settled:has(.fighter:first-of-type[data-outcome="loss"]) {
+  background: var(--loser-field);
+}
+.settled:has(.fighter:first-of-type[data-outcome="loss"]):before {
+  background: var(--winner-field);
+}
+.final-stamp {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  padding: 0.06em 0.42em;
+  font: italic 1000 clamp(0.9rem, 3.3vw, 3.5rem) / 1.2 var(--sans);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--night);
+  background: var(--gold);
+  box-shadow:
+    0 0.09em 0 #df6327,
+    0 0.14em 0 var(--night);
+  border: 0.07em solid var(--night);
+  pointer-events: none;
+}
+.pose {
+  position: relative;
+  width: clamp(90px, min(28vw, 25vh), 286px);
+  margin-top: clamp(33px, min(10vw, 9vh), 103px);
+  display: block;
+  transform-origin: bottom;
+}
+.pose .mascot {
+  display: block;
+  width: 100%;
+  max-width: none;
+}
+.fighter[data-outcome="loss"] .mascot {
+  transform: rotate(var(--tilt)) scaleY(0.85);
+  filter: saturate(0.48) brightness(0.9);
+}
+.fighter[data-outcome="win"] strong {
+  border-color: var(--gold);
+}
+.settled .fighter strong {
+  margin-top: 0;
+}
+.final-points {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  color: var(--gold);
+  font-size: 1.24em;
+  margin-bottom: 0.24em;
+}
+.final-points b {
+  background: var(--gold);
+  color: var(--night);
+  padding: 0.3em 0.5em;
+  font-size: clamp(0.58rem, 1.1vw, 0.93rem);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+[data-outcome="loss"] .final-points {
+  color: #ffbd9b;
+}
+[data-outcome="loss"] .final-points b {
+  background: #ffbd9b;
+}
+.victory-crown {
+  position: absolute;
+  width: 42%;
+  left: 29%;
+  bottom: 92%;
+  rotate: -6deg;
+}
+.sparks svg,
+.dazed svg {
+  position: absolute;
+  width: 13%;
+}
+.sparks {
+  opacity: 0;
+}
+.sparks svg:first-child {
+  top: 22%;
+  left: -7%;
+}
+.sparks svg:nth-child(2) {
+  top: 0;
+  left: 8%;
+}
+.sparks svg:nth-child(3) {
+  top: 6%;
+  right: 6%;
+}
+.sparks svg:last-child {
+  top: 36%;
+  right: -9%;
+}
+.dazed {
+  position: absolute;
+  width: 78%;
+  height: 14%;
+  left: 11%;
+  top: -3%;
+  border: 2px solid #ffeeca;
+  border-radius: 50%;
+  rotate: 6deg;
+}
+.dazed svg {
+  width: 20%;
+  translate: -50% -50%;
+}
+.dazed svg:first-child {
+  top: 50%;
+  left: 0;
+}
+.dazed svg:nth-child(2) {
+  top: 0;
+  left: 55%;
+}
+.dazed svg:last-child {
+  top: 77%;
+  left: 90%;
+}
+@media (max-width: 600px) {
+  .draw-nav {
+    flex-wrap: wrap;
+  }
+  .draw-nav a {
+    flex: auto;
+    font-size: clamp(0.74rem, 3.3vw, 0.9rem);
+  }
+  .playoff-heading h1 {
+    font-size: 8.6vw;
+  }
+  .turning-point {
+    font-size: 0.91rem;
+  }
+  .routes:not(:empty) {
+    gap: 8px;
+    font-size: 0.84rem;
+  }
+  .final-stamp {
+    top: 29%;
+  }
+  .settled .fighter strong {
+    min-height: 104px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .enter [data-outcome="win"] .pose {
+    animation: victory-leap 0.9s ease-in-out;
+  }
+  .enter [data-outcome="loss"] .mascot {
+    animation: slump 0.9s ease-out;
+  }
+  .enter .victory-crown {
+    animation: coronation 0.72s 0.18s ease-in-out both;
+  }
+  .enter .sparks {
+    animation: twinkle 0.72s 0.18s ease-out both;
+  }
+  .enter .dazed svg {
+    animation: dizzy 0.72s 0.18s ease-out both;
+  }
+  .enter .dazed svg:nth-child(2) {
+    animation-name: dizzy-mid;
+  }
+  .enter .dazed svg:last-child {
+    animation-name: dizzy-far;
+  }
+  .enter .dazed {
+    animation: stars-appear 0.72s 0.18s ease-out both;
+  }
+}
+@keyframes victory-leap {
+  14% {
+    transform: scale(1.09, 0.86);
+  }
+  36% {
+    transform: translateY(-15%) rotate(4deg);
+  }
+  60% {
+    transform: scale(1.08, 0.91);
+  }
+  74% {
+    transform: translateY(-4%);
+  }
+}
+@keyframes coronation {
+  from {
+    opacity: 0;
+    transform: translateY(-28%) scale(0.55) rotate(12deg);
+  }
+  30% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(8%) rotate(8deg);
+  }
+  70% {
+    transform: translateY(-19%) rotate(-5deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  20%,
+  65% {
+    opacity: 1;
+  }
+}
+@keyframes slump {
+  from {
+    transform: none;
+    filter: none;
+  }
+  26% {
+    transform: rotate(calc(4 * var(--tilt))) scaleY(0.94);
+  }
+  44% {
+    transform: rotate(calc(-2 * var(--tilt))) scaleY(0.73);
+  }
+  62% {
+    transform: rotate(calc(2 * var(--tilt))) scaleY(0.9);
+  }
+}
+@keyframes stars-appear {
+  from {
+    opacity: 0;
+  }
+  30%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes dizzy {
+  25% {
+    left: 50%;
+    top: 0;
+  }
+  50% {
+    left: 100%;
+    top: 50%;
+  }
+  75% {
+    left: 50%;
+    top: 100%;
+  }
+}
+@keyframes dizzy-mid {
+  25% {
+    left: 100%;
+    top: 50%;
+  }
+  50% {
+    left: 50%;
+    top: 100%;
+  }
+  75% {
+    left: 0;
+    top: 50%;
+  }
+}
+@keyframes dizzy-far {
+  25% {
+    left: 30%;
+    top: 100%;
+  }
+  50% {
+    left: 10%;
+    top: 23%;
+  }
+  75% {
+    left: 70%;
+    top: 0;
   }
 }

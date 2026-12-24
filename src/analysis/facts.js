@@ -104,14 +104,21 @@ export function buildFacts(snapshot) {
   const standings = ranking(teams);
   for (const game of games) {
     const [a, b] = game.ids.map((id) => byId[id]);
+    const finalScore = draw?.games.find(
+      (g) => g.week === week && g.id === game.id,
+    );
+    if (finalScore) game.key = finalScore.key;
     game.margin = Math.abs(a.score - b.score);
     for (const [team, other] of [
       [a, b],
       [b, a],
     ]) {
       team.opponent = other.id;
-      team.result =
-        team.score > other.score
+      team.result = finalScore
+        ? finalScore.w === team.id
+          ? "win"
+          : "loss"
+        : team.score > other.score
           ? "win"
           : team.score < other.score
             ? "loss"

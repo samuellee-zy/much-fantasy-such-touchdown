@@ -1,4 +1,5 @@
 import { masthead } from "./components/masthead.js";
+import { leaderboard } from "./components/leaderboard.js";
 import { esc } from "./html.js";
 import { ordinal, points, record } from "../analysis/format.js";
 import { mean } from "../analysis/lineups.js";
@@ -128,24 +129,32 @@ export function renderSeason(f, issue, data, columns) {
       (a, b) => last.lines[b.id].pf - last.lines[a.id].pf,
     )[0];
     const lastGame = last.lines[second.id];
-    const headline = `${leader.name} ${row.rank === lastGame.rank ? "shares first place." : "holds first place."}`;
+    const headline = `${leader.name} ${row.rank === lastGame.rank ? "shares first place." : f.playoff ? "finished first." : "holds first place."}`;
     let lead = `${leader.name} stands at ${record(row)} after Week ${last.week}. ${second.name} follows at ${record(lastGame)}.`;
-    if (row.opponent === second.id) {
+    if (f.playoff) {
+      lead = `${leader.name} finished the regular season at ${record(row)}. ${second.name} took second at ${record(lastGame)}.`;
+      if (row.rank === lastGame.rank)
+        lead = `${leader.name} and ${second.name} both finished at ${record(row)}.`;
+      else if (record(row) === record(lastGame) && row.pf > lastGame.pf)
+        lead = `Both leaders finished ${record(row)}. ${leader.name} outscored ${second.name} by ${points(row.pf - lastGame.pf)} points over ${data.rounds.length} weeks.`;
+    } else if (row.opponent === second.id) {
       const [winner, loser] =
         row.score > lastGame.score ? [leader, second] : [second, leader];
       if (row.score !== lastGame.score)
         lead += ` They met this week, and ${winner.name} won ${points(last.lines[winner.id].score)}–${points(last.lines[loser.id].score)}.`;
     }
+    const board = f.playoff && f.draw?.length ? leaderboard(f) : "";
     const tabs = [
+      ...(board ? [["leaderboard", "Leaderboard"]] : []),
       ["scoring", "Scoring trends"],
-      ["race", "Playoff race"],
+      ["race", board ? "Standings" : "Playoff race"],
       ["schedule", "Schedule impact"],
       ["players", "Player leaders"],
     ];
     content = `<div class="season-lead"><div><span class="eyebrow">${esc(f.season)} regular season · Through Week ${last.week}</span><h1>${esc(headline)}</h1><p>${esc(lead)}</p></div>
       <dl><div><dt>Points leader</dt><dd>${points(last.lines[scoring.id].pf)}<small>${esc(scoring.name)}</small></dd></div><div><dt>Matchups played</dt><dd>${(data.rounds.length * data.teams.length) / 2}<small>${data.teams.length} teams · ${data.rounds.length} weeks</small></dd></div></dl></div>
       <nav class="analysis-tabs" aria-label="Season analysis views">${tabs.map(([id, label]) => `<a id="tab-${id}" href="#${id}">${label}</a>`).join("")}</nav>
-      ${trend(data, "scoring")}${trend(data, "race")}${schedule(data)}${players(data)}
+      ${board}${trend(data, "scoring")}${trend(data, "race")}${schedule(data)}${players(data)}
       <script type="application/json" id="season-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
   }
   return `<!doctype html>

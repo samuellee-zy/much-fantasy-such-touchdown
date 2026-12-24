@@ -11,6 +11,10 @@ const gameName = (g) => "Week " + g.week + " · " + g.label;
 const delta = (n) => (n > 0 ? "+" : "") + points(n);
 const trophy = `<svg class="cup" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges"><path fill="#192b2a" d="M4 1h16v2h4v7h-2v2h-2v1h-3v2h-2v4h4v4H5v-4h4v-4H7v-2H4v-1H2v-2H0V3h4z"/><path fill="#ed9427" d="M6 3h12v8h-2v2h-2v2h-1v5h4v1H7v-1h4v-5h-1v-2H8v-2H6zM2 5h2v4h2v2H4V9H2zm20 0h-2v4h-2v2h2V9h2z"/><path fill="#ffcd37" d="M6 3h10v7h-2v3h-4v-1H8v-2H6z"/><path fill="#fff4bd" d="M6 3h12v1H6zm2 2h2v4H8z"/></svg>`;
 
+const margin = (g) => Math.abs(g.scores[0] - g.scores[1]);
+const resultLabel = (g) =>
+  margin(g) ? points(margin(g)) + " pts" : "Tiebreak";
+
 function side(g, i, profiles) {
   const t = profiles[g.ids[i]];
   const from = g.sources[i];
@@ -21,14 +25,16 @@ function side(g, i, profiles) {
   const bye = g.r > 1 && !from;
   const team = `<a class="contender" href="#team-${t.id}">${mascot(t.id)}<span>${esc(t.name)}${bye ? "<small>First-round bye</small>" : ""}</span>${g.scores ? "" : "<b>" + record(t) + "</b>"}</a>`;
   if (!g.scores) return team;
-  return `<div class="scored${g.w === t.id ? " won" : ""}">${team}<a class="box-score" href="#vs-${g.key}" aria-label="${esc(t.name)} · ${points(g.scores[i])} · Final score">${points(g.scores[i])}${g.w === t.id ? "<small>Won</small>" : ""}</a></div>`;
+  const won = g.w === t.id;
+  const outcome = won ? "Won" : "Lost";
+  return `<div class="scored" data-outcome="${won ? "win" : "loss"}">${team}<a class="box-score" href="#vs-${g.key}" aria-label="${esc(t.name)} · ${points(g.scores[i])} · ${outcome} · Replay">${points(g.scores[i])}<small>${outcome}</small></a></div>`;
 }
 
 function card(g, profiles) {
   const ready = g.ids.every((id) => id != null);
   const teams = g.ids.map((id) => profiles[id]?.name);
   const action = ready
-    ? `<a class="fight" href="#vs-${g.key}" aria-label="${g.w ? "Final score" : "Face-off"} · ${esc(teams.join(" vs "))}"><span>${badge(g)}</span><strong>${g.w ? "Final score" : "Face-off"} <span aria-hidden="true">→</span></strong></a>`
+    ? `<a class="fight" href="#vs-${g.key}" aria-label="${g.w ? "Replay final score" : "Face-off"} · ${esc(teams.join(" vs "))}"><span>${badge(g)}</span><strong>${g.w ? "Replay · " + resultLabel(g) : "Face-off"} <span aria-hidden="true">→</span></strong></a>`
     : `<div class="waiting"><span>${badge(g)}</span> ${g.label}</div>`;
   return `<article class="tie${ready ? " ready" : ""}" id="${g.key}" tabindex="-1" data-next="${g.to[g.cup === "title" ? "w" : "l"] ? g.cup + "-" + g.to[g.cup === "title" ? "w" : "l"] : ""}">${side(g, 0, profiles)}${action}${side(g, 1, profiles)}</article>`;
 }
@@ -49,7 +55,7 @@ function tree(cup, games, profiles, week) {
       ? "Winners advance."
       : "Lose twice and you finish last. Opening winners play for seventh.";
   return `<section class="draw" data-cup="${cup}" aria-label="${cupName(cup)} bracket">
-  <p class="draw-note">${heading} <span>Pick a team to scout or open a face-off.</span></p>
+  <p class="draw-note">${heading} <span>${games.some((g) => g.scores) ? "Replay a result or pick a team to scout." : "Pick a team to scout or open a face-off."}</span></p>
   <div class="tree" style="--rounds:${rounds.size}">${[...rounds.values()]
     .map((round) => {
       const first = round[0];
@@ -158,22 +164,93 @@ function matchupStory(a, b, defender) {
   return `${champ ? "Defending champion " : ""}${subject.name} finished ${record(subject)} and outscored ${other.name} in ${count} of ${a.weeks.length} weeks.${split}`;
 }
 
+// These overlays sit above the same hand-drawn helmet on either side.
+const crown = `<svg class="victory-crown" viewBox="0 0 30 18" shape-rendering="crispEdges" aria-hidden="true">
+  <path fill="#121623" d="M0 0h5v3h3v2h3V3h2V0h4v3h2v2h3V3h3V0h5v7h-2v6h-2v5H4v-5H2V7H0z"/>
+  <path fill="#ffbe24" d="M2 2h2v3h3v2h5V5h2V2h2v3h2v2h5V5h3V2h2v4h-2v5h-2v5H6v-5H4V6H2z"/>
+  <path fill="#fff6b4" d="M4 6h2v5H4zm2 7h18v1H6zm8-11h2v4h-2z"/>
+  <path fill="#bf4129" d="M13 8h4v3h-4zM6 8h2v2H6zm16 0h2v2h-2z"/>
+</svg>`;
+const star = `<svg viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="#182134" d="M4 0h4v3h4v5H9v4H3V8H0V3h4z"/><path fill="#ffdd53" d="M5 1h2v3h4v2H8v2H7v3H5V8H4V6H1V4h4z"/><path fill="#fffbe5" d="M4 4h3v2H4z"/></svg>`;
+
+function podium(t, g) {
+  const won = t.id === g.w;
+  const score = points(g.scores[g.ids.indexOf(t.id)]);
+  const art = won
+    ? crown + `<span class="sparks">${star.repeat(4)}</span>`
+    : `<span class="dazed">${star.repeat(3)}</span>`;
+  return `<a class="fighter" href="#team-${t.id}" data-outcome="${won ? "win" : "loss"}">
+    <span class="pose" aria-hidden="true">${mascot(t.id)}${art}</span>
+    <strong><span class="final-points"><b>${won ? "Winner" : "Defeated"}</b> ${score}</span>${esc(t.name)}<small>Scout team →</small></strong></a>`;
+}
+
+function recap(g, f) {
+  const winner = f.teams[g.w],
+    loser = f.teams[g.l];
+  const outcome = margin(g)
+    ? "won by " + points(margin(g))
+    : "won on the tiebreak";
+  const last =
+    g.cup === "toilet" && g.p && g.primary
+      ? " " + loser.name + " finished last."
+      : "";
+  const verdict = `<p class="verdict">${esc(winner.name)} ${outcome}.${esc(last)}</p>`;
+  if (g.week !== f.week) return verdict;
+  const edge = winner.lineup.edges[0],
+    leader = winner.top;
+  const notes = [];
+  if (leader)
+    notes.push(
+      `${leader.name} led ${winner.name} with ${points(leader.score)}.`,
+    );
+  if (edge?.delta > 0)
+    notes.push(
+      `The biggest edge came at ${edge.slot}, ${points(edge.own)} to ${points(edge.opponent)}.`,
+    );
+  const swap = loser.bench;
+  if (swap && !loser.lineup.adjusted && swap.gain > margin(g))
+    notes.push(
+      `Starting ${swap.name} over ${swap.starter} would have given ${loser.name} a ${points(swap.gain - margin(g))}-point win.`,
+    );
+  return verdict + `<p class="turning-point">${esc(notes.join(" "))}</p>`;
+}
+
+function stakes(g, f) {
+  if (!f.playoff || g.week !== f.week + 1) return "";
+  const previous = g.ids.map((id) => {
+    const team = f.teams[id];
+    if (team.score == null) return `${team.name} had a bye.`;
+    const outcome = team.result === "win" ? "beat" : "lost to";
+    const opponent = f.teams[team.opponent];
+    return `${team.name} ${outcome} ${opponent.name} ${points(team.score)}–${points(opponent.score)}.`;
+  });
+  const prize =
+    g.cup === "toilet" && g.primary
+      ? "The loser finishes last."
+      : g.p
+        ? g.p === 1
+          ? "The winner takes the title."
+          : `The winner takes ${g.label.toLowerCase()}.`
+        : "The winner plays for the title.";
+  return `<p class="verdict">${prize}</p><p class="turning-point">Week ${f.week} · ${esc(previous.join(" "))}</p>`;
+}
+
 function showdown(g, profiles, f, defender) {
   const [a, b] = g.ids.map((id) => profiles[id]);
   const { wins, losses, ties, ahead, behind, even, meetings } = series(a, b);
   const side = (t) =>
-    `<a class="fighter" href="#team-${t.id}">${mascot(t.id)}<strong>${esc(t.name)}<small>Scout team →</small></strong></a>`;
+    g.scores
+      ? podium(t, g)
+      : `<a class="fighter" href="#team-${t.id}">${mascot(t.id)}<strong>${esc(t.name)}<small>Scout team →</small></strong></a>`;
   const metric = (label, x, y) =>
     `<tr><td>${esc(x)}</td><th scope="row">${label}</th><td>${esc(y)}</td></tr>`;
-  const kicker = g.w
-    ? `${esc(profiles[g.w].name)} won ${points(Math.max(...g.scores))}–${points(Math.min(...g.scores))}${g.cup === "toilet" && g.p && g.primary ? ". " + esc(profiles[g.l].name) + " finished last" : ""}.`
-    : "";
   const snapshot = (t) =>
     `<p><b>${esc(t.name)}</b> · ${esc(danger(t))}${g.cup === "toilet" ? " " + esc(roast(t, profiles)) : ""}</p>`;
   return `<article id="vs-${g.key}" data-cup="${g.cup}" class="showdown">
     <h2>${cupName(g.cup)} · ${gameName(g)}</h2>
-    <div class="arena"><div class="stadium"></div>${side(a)}${side(b)}<div class="burst" aria-label="versus"><svg viewBox="0 0 80 52" aria-hidden="true"><path fill="#182134" d="M0 1h36v8l7-8h37l-4 17h-4l3 6-6 21-8 7H26l1-7-5 7H5z"/><path fill="#ec602c" d="M6 10h9l1 23 11-23h11L19 47h-9zm36 0h31l-2 9H49l-1 5h16l5 5-4 13-6 5H32l2-9h21l1-6H40l-4-5z"/><path fill="#ffdf58" d="M5 5h10l1 23L27 5h11L19 42h-9zm38 0h31l-3 9H50l-2 5h16l5 5-4 13-6 5H32l2-9h21l1-6H40l-4-5z"/><path fill="#fffce5" d="M5 5h10v3H5zm22 0h11v3H27zm16 0h31v3H43z"/></svg></div></div>
-    <div class="fight-data">${kicker ? `<p class="verdict">${kicker}</p>` : ""}
+    <div class="arena${g.scores ? " settled" : ""}"><div class="stadium"></div>${side(a)}${side(b)}${g.scores ? '<span class="final-stamp">Final</span>' : `<div class="burst" aria-label="versus"><svg viewBox="0 0 80 52" aria-hidden="true"><path fill="#182134" d="M0 1h36v8l7-8h37l-4 17h-4l3 6-6 21-8 7H26l1-7-5 7H5z"/><path fill="#ec602c" d="M6 10h9l1 23 11-23h11L19 47h-9zm36 0h31l-2 9H49l-1 5h16l5 5-4 13-6 5H32l2-9h21l1-6H40l-4-5z"/><path fill="#ffdf58" d="M5 5h10l1 23L27 5h11L19 42h-9zm38 0h31l-3 9H50l-2 5h16l5 5-4 13-6 5H32l2-9h21l1-6H40l-4-5z"/><path fill="#fffce5" d="M5 5h10v3H5zm22 0h11v3H27zm16 0h31v3H43z"/></svg></div>`}</div>
+    <div class="fight-data">${g.scores ? recap(g, f) : stakes(g, f)}
+    <div class="routes">${routes(g, f.draw, profiles)}</div>
     <table><caption>Regular season · ${a.weeks.length} weeks</caption><thead class="sr-only"><tr><th scope="col">${esc(a.name)}</th><th scope="col">Measure</th><th scope="col">${esc(b.name)}</th></tr></thead><tbody>
     ${metric("Record", record(a), record(b))}
     ${metric("Points per week", points(a.average), points(b.average))}
@@ -187,7 +264,7 @@ function showdown(g, profiles, f, defender) {
     </tbody></table>
     <p class="method">Weeks ahead counts every week one side outscored the other, regardless of opponent. Lower standard deviation means steadier scoring.</p>
     <p class="story">${esc(matchupStory(a, b, defender))}</p><div class="fight-copy">${snapshot(a)}${snapshot(b)}</div>
-    <div class="routes">${routes(g, f.draw, profiles)}</div></div></article>`;
+    </div></article>`;
 }
 
 export function renderPlayoffs(f, snapshot, data, season) {
@@ -214,8 +291,8 @@ export function renderPlayoffs(f, snapshot, data, season) {
   const entrants = new Map(
     f.draw.flatMap((g) => g.ids.map((id) => [id, g.cup])),
   );
-  return render(`${sprites()}<div class="playoff-heading"><h1>${trophy}The road to glory</h1><div><span>${esc(f.season)} playoffs</span><br><span>Checked ${dateLabel(data.checkedAt, true)}</span></div></div>
-    <nav class="draw-nav" aria-label="Playoff brackets">${cups.map(([cup]) => `<a href="#${cup}" id="${cup}">${cupName(cup)}</a>`).join("")}</nav>
+  return render(`${sprites()}<div class="playoff-heading"><h1>${trophy}Challenge board</h1><div><span>${esc(f.season)} playoffs</span><br><span>Checked ${dateLabel(data.checkedAt, true)}</span></div></div>
+    <nav class="draw-nav" aria-label="Playoff brackets">${cups.map(([cup]) => `<a href="#${cup}" id="${cup}">${cupName(cup)}</a>`).join("")}${f.playoff ? '<a class="board-link" href="./season.html#leaderboard">Leaderboard →</a>' : ""}</nav>
     ${cups.map(([cup, games]) => tree(cup, games, profiles, f.week)).join("")}
     <div class="freshness"><span>Records and scouting cover Weeks ${season.rounds[0].week}–${season.rounds.at(-1).week}. Repeated slots are combined.</span><a href="./guide.html#qualification">Who qualifies?</a><a href="./season.html#race">Regular-season table →</a></div>
     <div id="reports">${f.draw

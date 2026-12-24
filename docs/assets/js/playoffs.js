@@ -5,7 +5,7 @@ function mount() {
   const reports = document.querySelector("#reports");
   const stage = document.querySelector("#stage");
   const draws = document.querySelectorAll(".draw");
-  const tabs = document.querySelectorAll(".draw-nav a");
+  const tabs = document.querySelectorAll(".draw-nav a[id]");
   const back = modal.querySelector("[data-back]");
   const replay = modal.querySelector("[data-replay]");
   const share = modal.querySelector("[data-share]");

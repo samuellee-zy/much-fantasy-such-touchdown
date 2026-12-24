@@ -1,70 +1,131 @@
 {
   "leagueId": "1389372443671420928",
   "season": "2026",
-  "week": 14,
-  "publishedAt": "2026-12-15T16:58:01.513Z",
+  "week": 15,
+  "publishedAt": "2026-12-24T00:09:40.851Z",
   "managers": {
     "1": {
-      "hash": "024e31923c4e93d01c07e8c4e2e60554c9617ca8552c6c9362069c41307428b2",
-      "text": "prateekrai beat you by 10.12 points despite your 109.56. On the bench, Bhayshul Tuten outscored Josh Downs by 10.20 and was eligible for the same FLEX slot. Your flex decision cost you the game and left enough change for a mint.",
-      "quip": "Your flex decision cost you the game and left enough change for a mint."
+      "hash": "77487b6edef90621f217876ad5c6ae0af5ec1925a348b5ff7d4ab88c7ca98266",
+      "text": "You landed 7th in weekly scoring, 6.34 points shy of rngbot1. On the bench, Dak Prescott outscored Anthony Richardson Sr. by 10.64 and was eligible for the same QB slot. You left the keys to the semifinals on the bench.",
+      "quip": "You left the keys to the semifinals on the bench."
     },
     "2": {
-      "hash": "8690ed556a12cfa249480f26a7ce5a37cc7af6664306d724f1da08b9ff8d7cec",
-      "text": "You set the league high at 171.78 and beat Zentio by 76.44. Jaxon Smith-Njigba led your starters with 42.10 points from the WR slot. Save the receipt in case the rematch comes with a return policy.",
-      "quip": "Save the receipt in case the rematch comes with a return policy."
+      "hash": "7ea23668085448a29fd1318469080b5a4e636e3d2906da59f3fabf3c1ae98be4",
+      "text": "A 24.72-point win over Zentio puts your 119.20 in the books. Jordan Love and Chuba Hubbard put up 57.30 between them. The rest of the lineup owes that pair a lift home.",
+      "quip": "The rest of the lineup owes that pair a lift home."
     },
     "3": {
-      "hash": "be447b729864b24f87bc9c653840ac19a203de6e778fd1b3525e9a0790a0d13d",
-      "text": "CashCab2 beat you by 8.12 points despite your 128.82. On the bench, Tre Tucker outscored Chris Rodriguez Jr. by 19.70 and was eligible for the same FLEX slot. Your bench just filed a perfectly reasonable claim for the title belt.",
-      "quip": "Your bench just filed a perfectly reasonable claim for the title belt."
+      "hash": "41a9a6ac6df139ba348e09d9640e81078a0e6ef037863096ee8b95896dd1de5b",
+      "text": "You finished 5th in weekly scoring and took the matchup by 6.34. Bo Nix led your starters with 29.04 points from the QB slot. Send the opposing bench a thank-you card and a share of the winnings.",
+      "quip": "Send the opposing bench a thank-you card and a share of the winnings."
     },
     "4": {
-      "hash": "57076598dfb1d8bcd82ff6d822490236de7e5c29130ca58af06a3eea1fa7def3",
-      "text": "Your 115.38 would have beaten 3 other teams, but I love land put the win 12.20 points out of reach. On the bench, Isaiah Likely outscored George Kittle by 8.60 and was eligible for the same TE slot. Even the better tight end call would have left you asking for a recount.",
-      "quip": "Even the better tight end call would have left you asking for a recount."
+      "hash": "1f623132de5497f6292fce250e4c4f1c54992274f14cf41783a333f2a5d0011e",
+      "text": "You had a first-round bye. Your Week 16 semifinal is against KINCAID IS A BUM, who beat you 165.72–109.44 in your last meeting. A week off and the rematch still looks like homework.",
+      "quip": "A week off and the rematch still looks like homework."
     },
     "5": {
-      "hash": "8ac477fc35049c8b6b9e459fac9086e885025e2318614f34412cf24eb4cce1d2",
-      "text": "KINCAID IS A BUM beat you by 76.44 points despite your 95.34. Travis Kelce and Jonathan Taylor put up 45.50 between them. Your best duo did the heavy lifting and the rest held the door.",
-      "quip": "Your best duo did the heavy lifting and the rest held the door."
+      "hash": "015846e8b72440af3561edbd5cea62f85767998099247b963fb877fc5c5a7a55",
+      "text": "You landed 8th in weekly scoring, 24.72 points shy of KINCAID IS A BUM. On the bench, Khalil Shakir outscored Rashee Rice by 22.30 and was eligible for the same FLEX slot. Even the benefit of hindsight comes up short on this roster.",
+      "quip": "Even the benefit of hindsight comes up short on this roster."
     },
     "6": {
-      "hash": "a982939134f84e25fb07c11edbbbb0d3d2c7d0f99990f91c92035e3a697ed0d8",
-      "text": "You landed 10th in weekly scoring, 39.70 points shy of Cooked by Flowers. On the bench, Jakobi Meyers outscored Rome Odunze by 13.50 and was eligible for the same FLEX slot. Excellent timing on the dress rehearsal for a bye.",
-      "quip": "Excellent timing on the dress rehearsal for a bye."
+      "hash": "c7b5a3aee5272fcd278a78bfd382ab3aab8244374b1a144623c82685f88daab3",
+      "text": "You had a first-round bye. Your Week 16 semifinal is against rngbot1, who beat you 151.04–99.02 in your last meeting. Your reward for resting is a very awkward reunion.",
+      "quip": "Your reward for resting is a very awkward reunion."
     },
     "7": {
-      "hash": "0b8c3f630ac212e3eab7e5d8a7ada5f898e513b7b571efe0ce5ec80a454261ea",
-      "text": "A 39.70-point win over Never Gonna Gibbs You Up puts your 126.44 in the books. Jameson Williams and James Cook III put up 58.20 between them. You waited until the banquet was over to start cooking.",
-      "quip": "You waited until the banquet was over to start cooking."
+      "hash": "8d28dfc22b6901fc94254b9d10198710da949d11dbbf725938f16ad84f13baec",
+      "text": "Your 116.96 would have beaten 4 other teams, but CashCab2 put the win 13.98 points out of reach. On the bench, Ashton Jeanty outscored James Cook III by 10.00 and was eligible for the same RB slot. You ordered the wrong running back and still would have left hungry.",
+      "quip": "You ordered the wrong running back and still would have left hungry."
     },
     "8": {
-      "hash": "9b0fb1c05e3adf52a0c717849f88fdc21a8e3c12ece105d35df7ef9329c233b2",
-      "text": "You finished 4th in weekly scoring and took the matchup by 12.20. Drake London led your starters with 26.60 points from the WR slot. Your quarterback debate looks much more sophisticated after a win.",
-      "quip": "Your quarterback debate looks much more sophisticated after a win."
+      "hash": "e4b079a184ec000e63492e657705674488642b451a266f7280116019939ed62e",
+      "text": "prateekrai beat you by 44.86 points despite your 110.08. Ja'Marr Chase led your starters with 27.10 points from the WR slot. Your best receiver needed a forwarding address for the rest of the offense.",
+      "quip": "Your best receiver needed a forwarding address for the rest of the offense."
     },
     "9": {
-      "hash": "820ca215e13936dda37f2cee2f09f4ddc16267113c8e95f5a8ab919d587299ed",
-      "text": "An 8.12-point win over rngbot1 puts your 136.94 in the books. Josh Allen and Chase Brown put up 64.14 between them. Nice getaway until you remember how close the other bench came to catching you.",
-      "quip": "Nice getaway until you remember how close the other bench came to catching you."
+      "hash": "adb4325fc336e71007d9fba394c75d665b88678ee312c112a9a8fd9106513cdf",
+      "text": "You finished 2nd in weekly scoring and took the matchup by 13.98. Josh Allen led your starters with 41.54 points from the QB slot. Your quarterback drove the cab while the rest argued over the aux cord.",
+      "quip": "Your quarterback drove the cab while the rest argued over the aux cord."
     },
     "10": {
-      "hash": "1c15bc7ef6dbb0bd3b0ceead6e39815b9da5df9453e4da13f2c871b0ece0fad5",
-      "text": "You finished 6th in weekly scoring and took the matchup by 10.12. Tony Pollard led your starters with 24.80 points from the RB slot. Your bench tried to make the win comfortable and you declined.",
-      "quip": "Your bench tried to make the win comfortable and you declined."
+      "hash": "74a7b2f029a6f942f7d7e48455663ce3b54e2f2aa105c29b52f8bf605a80a556",
+      "text": "You set the league high at 154.94 and beat I love land by 44.86. Caleb Williams and DJ Moore put up 63.84 between them. You rented a parade float for a trip to the seventh-place game.",
+      "quip": "You rented a parade float for a trip to the seventh-place game."
     }
   },
   "notebook": [
     {
-      "playerId": "4984",
-      "url": "https://www.buffalobills.com/news/bills-40-packers-37-final-score-recap-highlights",
-      "date": "2026-12-14",
-      "evidence": "Allen finishing his night 28-for-34 passing with 256 yards and four touchdowns."
+      "playerId": "6804",
+      "url": "https://www.packers.com/news/rapid-reaction-packers-proving-offense-can-do-more-than-before-week-15-2026",
+      "evidence": "Love adding to the running game himself with a career-best 47 yards",
+      "date": "2026-12-20",
+      "summary": "Love added a career-best 47 yards on the ground as Green Bay leaned on shorter passes."
+    },
+    {
+      "playerId": "11560",
+      "url": "https://www.chicagobears.com/news/5-things-that-stood-out-to-bears-coach-ben-johnson-in-week-15-loss-2026",
+      "evidence": "completed 26 of 36 passes for a career-high 391 yards",
+      "date": "2026-12-20",
+      "summary": "Williams threw for a career-high 391 yards in Buffalo and led Chicago with 48 rushing yards."
+    },
+    {
+      "playerId": "4983",
+      "url": "https://www.buffalobills.com/news/top-3-things-we-learned-from-bills-vs-bears-week-15",
+      "evidence": "six receptions on eight targets for 113 yards and two touchdowns",
+      "date": "2026-12-21",
+      "summary": "Moore caught six passes for 113 yards and two scores against Chicago. All six catches came on throws of at least ten air yards."
     }
   ],
   "previewResearch": {
-    "checkedOn": "2026-12-15",
-    "articles": {}
-  }
+    "checkedOn": "2026-12-24",
+    "articles": {
+      "3-6": {
+        "playerId": "11563",
+        "url": "https://www.denverbroncos.com/news/broncos-maintaining-next-game-focus-eager-to-compete-against-the-best-in-christmas-day-matchup-vs-josh-allen-bills",
+        "evidence": "Nix, who threw for three touchdowns in last season's playoff win against the Bills",
+        "date": "2026-12-22",
+        "summary": "Denver hosts Buffalo on Christmas Day. Nix threw three touchdown passes against the Bills in their last playoff meeting."
+      },
+      "9-10": {
+        "playerId": "4984",
+        "url": "https://www.buffalobills.com/news/top-storylines-for-bills-vs-broncos-week-16",
+        "evidence": "RB James Cook III and Allen each have 11 rushing touchdowns in the red zone",
+        "date": "2026-12-22",
+        "summary": "Allen has 11 rushing touchdowns in the red zone. Denver has held opponents to touchdowns on just 47.5% of red-zone trips."
+      }
+    }
+  },
+  "fixtureNotes": [
+    {
+      "playerIds": [
+        "6804",
+        "8167"
+      ],
+      "text": "Green Bay visits Chicago at 1 p.m. ET on Christmas Day. Both sides of this semifinal have a Packer in the lineup.",
+      "url": "https://media.nfl.com/news-and-releases/nfl-finalizes-network-assignments-for-week-16",
+      "date": "2026-12-14",
+      "source": "NFL"
+    },
+    {
+      "playerIds": [
+        "6813"
+      ],
+      "text": "Indianapolis hosts Cincinnati on Saturday, 26 December at 4:30 p.m. ET.",
+      "url": "https://media.nfl.com/news-and-releases/nfl-finalizes-network-assignments-for-week-16",
+      "date": "2026-12-14",
+      "source": "NFL"
+    },
+    {
+      "playerIds": [
+        "6770",
+        "7564"
+      ],
+      "text": "The Bengals visit Indianapolis on Saturday, 26 December at 4:30 p.m. ET. A touchdown pass from Burrow to Chase would score in both slots.",
+      "url": "https://media.nfl.com/news-and-releases/nfl-finalizes-network-assignments-for-week-16",
+      "date": "2026-12-14",
+      "source": "NFL"
+    }
+  ]
 }

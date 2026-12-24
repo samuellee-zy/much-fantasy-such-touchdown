@@ -244,3 +244,91 @@ test("incomplete feeds and stale advancement fail closed instead of substituting
     assert.throws(() => buildFacts(s));
   }
 });
+
+test("Sleeper Toilet Bowl advances low scores to p=1 while winners play for seventh", async () => {
+  const s = advance(sample());
+  s.league.settings.playoff_type = 0;
+  s.losersBracket = [
+    { r: 1, m: 1, t1: 7, t2: 9, w: 7, l: 9, t2_original: 3 },
+    { r: 1, m: 2, t1: 10, t2: 8, w: 8, l: 10 },
+    { r: 2, m: 3, p: 1, t1: 7, t2: 8, t1_from: { w: 1 }, t2_from: { w: 2 } },
+    { r: 2, m: 4, p: 3, t1: 9, t2: 10, t1_from: { l: 1 }, t2_from: { l: 2 } },
+  ];
+  const scores = { 7: 116.96, 8: 110.08, 9: 130.94, 10: 154.94 };
+  for (const [id, score] of Object.entries(scores))
+    s.history[14][id - 1] = row(Number(id), score);
+  const f = buildFacts(s);
+  const games = f.draw.filter((g) => g.cup === "toilet");
+  assert.deepEqual(
+    games.slice(0, 2).map((g) => [g.w, g.l]),
+    [
+      [9, 7],
+      [10, 8],
+    ],
+  );
+  assert.deepEqual(games[0].to, { w: 4, l: 3 });
+  assert.deepEqual(
+    games.slice(2).map((g) => [g.key, g.label, g.ids]),
+    [
+      ["toilet-3", "Last place", [7, 8]],
+      ["toilet-4", "7th place", [9, 10]],
+    ],
+  );
+  assert.equal(f.teams[10].result, "win");
+  assert.equal(f.teams[7].result, "loss");
+  assert.equal(s.losersBracket[0].w, 7);
+  const files = await pages(s);
+  const html = files["docs/playoffs.html"];
+  const replay = html.split('id="vs-toilet-1"')[1].split("</article>")[0];
+  assert.match(replay, /href="#team-7" data-outcome="loss"/);
+  assert.match(replay, /href="#team-9" data-outcome="win"/);
+  assert.match(replay, /Team 9 won by 13\.98/);
+  assert.match(replay, /href="#toilet-4">Team 9 → 7th place vs Team 10/);
+  assert.match(replay, /href="#toilet-3">Team 7 → last place vs Team 8/);
+  assert.match(html, /The loser finishes last\./);
+  assert.equal((html.match(/class="victory-crown"/g) || []).length, 4);
+  assert.equal((html.match(/class="dazed"/g) || []).length, 4);
+
+  s.history[14][6].custom_points = 140;
+  assert.throws(() => buildFacts(s), /scores and bracket disagree/);
+  s.history[14][6].custom_points = scores[9];
+  assert.equal(buildFacts(s).teams[9].result, "win");
+  s.history[14][6].custom_points = null;
+  s.week = s.league.settings.last_scored_leg = 16;
+  s.history.push(ids.map((id) => row(id, 130 + id)));
+  for (const game of f.upcoming) {
+    const table = game.cup === "title" ? s.bracket : s.losersBracket;
+    const match = table.find((m) => game.key === game.cup + "-" + m.m);
+    const [high, low] = game.ids.toSorted((a, b) => b - a);
+    const [w, l] = game.cup === "title" ? [high, low] : [low, high];
+    Object.assign(match, { w, l, t1: game.ids[0], t2: game.ids[1] });
+  }
+  const next = await pages(s);
+  assert.match(next["docs/playoffs.html"], /Team 7 finishes last/);
+  assert.match(next["docs/season.html"], /#vs-toilet-3">10th place/);
+  assert.match(next["docs/season.html"], /#vs-toilet-4">7th place/);
+  assert.equal(buildFacts(s).champion, undefined);
+});
+
+test("leaderboard ranks only active teams, respects byes and keeps regular-season results separate", async () => {
+  const before = sample(),
+    regular = buildFacts(before);
+  assert.equal(regular.teams[1].result, "loss");
+  assert.equal(regular.teams[2].result, "win");
+  assert.ok(regular.games.every((g) => !g.key));
+  const s = advance(before);
+  const files = await pages(s);
+  const board = files["docs/season.html"]
+    .split('<ul class="week-board">')[1]
+    .split("</ul>")[0];
+  assert.equal((board.match(/data-outcome="win"/g) || []).length, 4);
+  assert.equal((board.match(/data-outcome="loss"/g) || []).length, 4);
+  assert.equal((board.match(/<b>Bye<\/b>/g) || []).length, 2);
+  assert.match(board, /board-rank">1<.*?Team 10.*?160\.00/s);
+  assert.doesNotMatch(board, /154\.00|156\.00|9999/);
+  assert.match(files["docs/index.html"], /season.html#leaderboard/);
+  assert.equal(
+    (files["docs/index.html"].match(/class="result-link"/g) || []).length,
+    4,
+  );
+});
