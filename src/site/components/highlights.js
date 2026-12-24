@@ -19,7 +19,9 @@ export function buildHighlights(f, games, preview) {
   const title = vacancy
     ? `They left ${slot === "DEF" ? "the defense" : `the ${slot} slot`} empty. They still won by ${points(opener.margin)}.`
     : opener.margin === 0
-      ? "Even the decimals called it a draw."
+      ? opener.key
+        ? "A playoff tiebreak decided it."
+        : "Even the decimals called it a draw."
       : `The closest finish? ${points(opener.margin)} points.`;
   const scenes = [
     {

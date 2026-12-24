@@ -2,6 +2,21 @@ import assert from "node:assert/strict";
 import { total } from "./scoring.js";
 import { ordinal } from "./format.js";
 
+// In Sleeper's Toilet Bowl (playoff_type 0), "w" advances toward last
+// place and p=1 decides the bottom pair. Translate the whole tree once
+// so w always means the football winner, including for tied scores.
+function toiletGames(games, size) {
+  const flip = (ref) => ref && (ref.w != null ? { l: ref.w } : { w: ref.l });
+  return games.map((g) => ({
+    ...g,
+    w: g.l,
+    l: g.w,
+    t1_from: flip(g.t1_from),
+    t2_from: flip(g.t2_from),
+    p: g.p == null ? g.p : size - g.p,
+  }));
+}
+
 // Game numbers and places start at one in EACH Sleeper bracket.
 function draw(games, cup, start, offset, size, entrants) {
   const toilet = cup === "toilet";
@@ -116,7 +131,16 @@ export function postseason({
   const games = [
     ...draw(bracket, "title", start, 0, cut, entrants),
     ...(rest > 1
-      ? draw(losersBracket, "toilet", start, cut, rest, entrants)
+      ? draw(
+          league.settings.playoff_type === 0
+            ? toiletGames(losersBracket, rest)
+            : losersBracket,
+          "toilet",
+          start,
+          cut,
+          rest,
+          entrants,
+        )
       : []),
   ];
   const known = new Set(rosters.map((r) => r.roster_id));

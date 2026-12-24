@@ -592,3 +592,58 @@
   .bill span {gap:5px;}
   .lead-grid:has(.fight-bill) {grid-template-columns:1fr}
 }
+
+/* Keep numbers still while the mascots react to a selected result. */
+[data-outcome="loss"] .mascot { filter: saturate(.52); }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.tie, .result-link):is(:hover, :focus-within) [data-outcome="win"] .mascot,
+  .week-board [data-outcome="win"]:is(:hover, :focus-within) .mascot {
+    animation: cheer .28s ease-out;
+  }
+  :is(.tie, .result-link):is(:hover, :focus-within) [data-outcome="loss"] .mascot,
+  .week-board [data-outcome="loss"]:is(:hover, :focus-within) .mascot {
+    animation: buckle .28s ease-out;
+  }
+}
+@keyframes cheer {
+  20% { transform: scale(1.05,.92); }
+  52% { transform: translateY(-16%) rotate(-7deg); }
+  82% { transform: scale(1.04,.96); }
+}
+@keyframes buckle {
+  32% { transform: translateX(-6%) rotate(-7deg); }
+  66% { transform: translateY(9%) scaleY(.83) rotate(5deg); }
+}
+.board-links {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  font-size: clamp(.82rem, 2.6vw, 1rem);
+}
+.board-links a { padding-inline: 3px; }
+.board-links a + a { color: var(--club-deep); background: #e7ebd4; }
+.result-link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--club-rule);
+  text-decoration: none;
+  font-size: clamp(.86rem,1.25vw,1rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.result-link span { display: flex; gap: 7px; align-items: center; }
+.result-link .mascot { width: 30px; }
+.result-link b { margin-left: auto; }
+.result-link [data-outcome="win"] { color: var(--club-deep); font-weight: 800; }
+.result-link [data-outcome="loss"], .result-link [data-outcome="loss"] b { color: var(--muted); font-weight: 500; }
+.result-link small { grid-area: 1/2/3/3; color: var(--club-orange); font-weight: 750; }
+.match-replay {
+  display: block;
+  font-size: .84rem;
+  font-weight: 750;
+  text-align: center;
+  color: var(--club-orange);
+  padding: 8px;
+}

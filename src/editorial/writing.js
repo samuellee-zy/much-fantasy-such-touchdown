@@ -18,6 +18,8 @@ function angles(team) {
 
 function perspective(t, other, variant) {
   const margin = points(Math.abs(t.score - other.score));
+  if (t.score === other.score && t.result !== "tie")
+    return `You and ${other.name} finished level on ${points(t.score)}. You ${t.result === "win" ? "won" : "lost"} the tiebreak.`;
   if (t.lineup?.vacancies.length && t.result === "win") {
     const open = t.lineup.vacancies.map((v) => v.slot).join(", ");
     return `You beat ${other.name} by ${margin} with an empty starting slot (${open}).`;

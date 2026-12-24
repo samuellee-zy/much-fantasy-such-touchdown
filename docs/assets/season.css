@@ -352,3 +352,163 @@
     align-items: baseline;
   }
 }
+
+/* Each result and its next assignment are separate keyboard targets. */
+#leaderboard {
+  --columns: 3rem minmax(0, 1.5fr) 0.55fr 1fr 1fr 1fr;
+  font-variant-numeric: tabular-nums;
+}
+.board-head,
+.week-board li {
+  display: grid;
+  grid-template-columns: var(--columns);
+  align-items: center;
+}
+.board-head {
+  background: var(--club-deep);
+  color: var(--paper);
+  padding-block: 0.6rem;
+  font-size: 0.73rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.board-head span:first-child,
+.board-rank {
+  text-align: center;
+}
+.week-board {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.week-board li {
+  border-bottom: 1px solid var(--club-rule);
+  font-size: 0.97rem;
+  font-weight: 700;
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+.week-board li:first-child {
+  background: #eef2d7;
+}
+.week-board li:is(:hover, :focus-within) {
+  background: #e6eadc;
+}
+.week-board a {
+  text-decoration: none;
+  padding-block: 0.8rem;
+  padding-right: 0.6rem;
+}
+.week-board a:focus-visible {
+  outline-offset: -3px;
+}
+.week-board a:is(:focus-visible, :hover) :is(.board-points, .board-team > span),
+.week-board .destination:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.board-result {
+  display: grid;
+  grid-column: 1/6;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+.board-result > span {
+  padding-right: 0.6rem;
+}
+.board-result .board-rank {
+  padding: 0;
+}
+.board-rank {
+  font: 1.45rem var(--serif);
+}
+.next-week {
+  display: none;
+}
+.board-team {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.07rem;
+}
+.board-points {
+  font-size: 1.17rem;
+}
+.board-margin {
+  color: var(--club-deep);
+}
+[data-outcome="loss"] .board-margin {
+  color: var(--club-orange);
+}
+.week-board small {
+  display: block;
+  color: var(--muted);
+  font: 500 0.83rem/1.3 var(--sans);
+  margin-top: 0.2rem;
+}
+@media (max-width: 980px) {
+  #leaderboard {
+    --columns: 2.3rem 1.6fr 0.6fr 1fr 1fr;
+  }
+  .board-star,
+  .board-head span:nth-child(5) {
+    display: none;
+  }
+  .board-result {
+    grid-column-end: 5;
+  }
+}
+@media (max-width: 740px) {
+  #leaderboard {
+    --columns: 1.65rem 1fr auto;
+  }
+  #tab-leaderboard {
+    grid-column: 1/-1;
+  }
+  .next-week {
+    display: inline;
+  }
+  .board-head {
+    display: none;
+  }
+  .week-board {
+    border-top: 3px double var(--club-deep);
+  }
+  .week-board .board-result {
+    grid-column: 1/-1;
+    padding-bottom: 0.2rem;
+  }
+  .board-result > b {
+    text-align: right;
+  }
+  .board-team {
+    gap: 0.35rem;
+    font-size: 0.98rem;
+  }
+  .board-team .mascot {
+    width: 34px;
+  }
+  .board-points {
+    font-size: 1rem;
+  }
+  .board-margin,
+  .week-board .destination {
+    grid-column: 2/-1;
+    font-size: 0.86rem;
+  }
+  .board-margin {
+    padding-top: 0.45rem;
+  }
+  .week-board .destination {
+    padding-top: 0.15rem;
+  }
+  .board-margin small,
+  .destination small {
+    display: inline;
+    margin-left: 0.4rem;
+  }
+  .week-board .board-rank {
+    font-size: 1.14rem;
+  }
+}

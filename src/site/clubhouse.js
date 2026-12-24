@@ -56,8 +56,9 @@ function raceLead(f, league) {
 
 function playoffLead(f, data) {
   const entry = data.champions.find((c) => c.leagueId === f.leagueId);
-  const bracket =
-    '<a class="full-draw" href="./playoffs.html">The playoff bracket →</a>';
+  const bracket = f.playoff
+    ? `<div class="board-links"><a class="full-draw" href="./playoffs.html">Challenge board →</a><a class="full-draw" href="./season.html#leaderboard">Leaderboard →</a></div>`
+    : '<a class="full-draw" href="./playoffs.html">The playoff bracket →</a>';
   const games = f.upcoming.filter((g) => g.key);
   if (entry)
     return `<section class="postseason-lead"><h1>${esc(entry.winner.name)} takes the title.</h1><p>${esc(entry.winner.name)} defeated ${esc(entry.runnerUp.name)}, ${points(entry.winnerScore)}–${points(entry.runnerUpScore)}.</p><div class="entry-links"><a href="./champions.html#season-${entry.season}">See the championship lineup →</a>${bracket}</div></section>`;
@@ -67,11 +68,30 @@ function playoffLead(f, data) {
     .filter((g) => g.cup === "title" && g.r === 2 && g.primary)
     .flatMap((g) => g.ids.filter((id, i) => id && !g.sources[i]));
   const names = byes.map((id) => esc(f.teams[id].name)).join(" and ");
+  const semis = games.filter(
+    (g) => g.cup === "title" && g.label === "Semifinals",
+  );
+  const rematches =
+    semis.length === 2 &&
+    names &&
+    semis.every((g) => {
+      const bye = g.ids.findIndex((id) => byes.includes(id));
+      return (
+        bye !== -1 &&
+        g.lastMeeting &&
+        g.lastMeeting[bye] < g.lastMeeting[1 - bye]
+      );
+    });
+  const challengers = semis.flatMap((g) =>
+    g.ids.filter((id) => !byes.includes(id)),
+  );
   const detail =
     current.label === "Quarterfinals" && names
       ? `${names} have first-round byes.`
       : current.label === "Semifinals"
-        ? "Two wins from the title. The Toilet Bowl settles last place this week."
+        ? rematches
+          ? `${challengers.map((id) => esc(f.teams[id].name)).join(" and ")} each beat their semifinal opponent the last time they met. Can the top two turn it around?`
+          : "Two wins from the title. The Toilet Bowl settles last place this week."
         : "One game decides the title.";
   const list = (cup, label) => {
     const ties = games.filter((g) => g.cup === cup && g.primary);
@@ -79,7 +99,7 @@ function playoffLead(f, data) {
     return `<h2>${label}</h2>${ties.map((g) => `<a class="bill" href="./playoffs.html#vs-${g.key}">${g.ids.map((id) => `<span>${mascot(id)}${esc(f.teams[id].name)}</span>`).join("<em>vs</em>")}</a>`).join("")}`;
   };
   const other = games.filter((g) => !g.primary);
-  return `${sprites()}<div class="lead-grid"><section class="postseason-lead"><h1>${current.label}.</h1><p>${detail}</p><img class="draw-print" src="./assets/rivalry.webp" width="1200" height="800" alt="">${bracket}</section><section class="fight-bill">${list("title", current.label === "Championship" ? "Title game" : "Championship")}${list("toilet", "Toilet Bowl")}${other.map((g) => `<a class="minor-game" href="./playoffs.html#vs-${g.key}">${g.label} · ${g.ids.map((id) => esc(f.teams[id].name)).join(" vs ")}</a>`).join("")}</section></div>`;
+  return `<div class="lead-grid"><section class="postseason-lead"><h1>${current.label}.</h1><p>${detail}</p><img class="draw-print" src="./assets/rivalry.webp" width="1200" height="800" alt="">${bracket}</section><section class="fight-bill">${list("title", current.label === "Championship" ? "Title game" : "Championship")}${list("toilet", f.playoff ? "Toilet Bowl · Last place" : "Toilet Bowl")}${other.map((g) => `<a class="minor-game" href="./playoffs.html#vs-${g.key}">${g.label} · ${g.ids.map((id) => esc(f.teams[id].name)).join(" vs ")}</a>`).join("")}</section></div>`;
 }
 
 function slate(f) {
@@ -109,6 +129,17 @@ function moves(data, teams) {
   return `<section class="moves"><div class="club-heading"><h2>Recent Moves</h2></div>${items.length ? `<ul>${items.slice(0, 4).join("")}</ul>${items.length > 4 ? `<details><summary>More recent moves (${items.length - 4})</summary><ul>${items.slice(4).join("")}</ul></details>` : ""}` : "<p>No completed moves in the latest transaction weeks.</p>"}</section>`;
 }
 
+function playoffRecap(f, issue) {
+  const results = f.draw.filter((g) => g.week === f.week && g.scores);
+  const cards = results.map((g) => {
+    const team = (id) =>
+      `<span data-outcome="${id === g.w ? "win" : "loss"}">${mascot(id)}<span class="sr-only">${id === g.w ? "Winner" : "Defeated"} </span>${esc(f.teams[id].name)}<b>${points(f.teams[id].score)}</b></span>`;
+    return `<a class="result-link" href="./playoffs.html#vs-${g.key}">${team(g.w)}${team(g.l)}<small>Replay →</small></a>`;
+  });
+  return `<section><div class="club-heading"><h2>Week ${results.length ? f.week + " results" : issue.week + " in the Post"}</h2></div>
+  ${cards.join("")}<div class="entry-links"><a href="./post.html#recap">Week ${issue.week} match reports →</a><a href="./season.html#race">Regular-season standings →</a><a href="./playoffs.html#toilet">Toilet Bowl bracket →</a></div></section>`;
+}
+
 export function renderClubhouse(f, issue, snapshot, data) {
   const playoff = f.nextPlayoff || f.playoff;
   const directory = `<details class="team-directory"><summary>Find my team</summary><ul>${f.standings.map((t) => `<li><a id="manager-${t.id}" href="./post.html#manager-${t.id}">${esc(t.name)} · @${esc(t.manager)}</a> <a id="wrapped-${t.id}" href="./post.html#wrapped-${t.id}">Wrapped</a></li>`).join("")}</ul></details>`;
@@ -119,7 +150,7 @@ export function renderClubhouse(f, issue, snapshot, data) {
     playoff
       ? "The league playoff bracket and championship results."
       : "The playoff cutoff, upcoming slate and latest roster moves.",
-    `<div class="club-dateline"><span>${esc(f.season)} season · ${f.final ? "Season finale" : "Week " + (f.week + 1)}</span>${directory}</div>${playoff ? playoffLead(f, data) : `<div class="lead-grid">${raceLead(f, snapshot.league)}${cutoff(f)}</div>`}<div class="freshness"><span>Data checked ${dateLabel(data.checkedAt, true)}</span><a href="./post.html">The Touchdown Post · Week ${issue.week} · Edition published ${dateLabel(issue.publishedAt)}</a></div><div class="club-columns">${playoff ? `<section class="slate"><div class="club-heading"><h2>Week ${issue.week} in the Post</h2></div><p><a href="./post.html#recap">Read the results and manager reports →</a></p><p><a href="./season.html#race">Regular-season standings →</a></p><p><a href="./playoffs.html#toilet">Toilet Bowl bracket →</a></p></section>` : !f.final ? slate(f) : ""}${moves(data, f.teams)}</div>`,
+    `<div class="club-dateline"><span>${esc(f.season)} season · ${f.final ? "Season finale" : "Week " + (f.week + 1)}</span>${directory}</div>${playoff ? sprites() + playoffLead(f, data) : `<div class="lead-grid">${raceLead(f, snapshot.league)}${cutoff(f)}</div>`}<div class="freshness"><span>Data checked ${dateLabel(data.checkedAt, true)}</span><a href="./post.html">The Touchdown Post · Week ${issue.week} · Edition published ${dateLabel(issue.publishedAt)}</a></div><div class="club-columns">${playoff ? playoffRecap(f, issue) : !f.final ? slate(f) : ""}${moves(data, f.teams)}</div>`,
   );
 }
 

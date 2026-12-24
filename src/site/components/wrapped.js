@@ -17,7 +17,9 @@ export function managerStories(f, team, issue, preview) {
     const outcome =
       team.result === "tie"
         ? `You tied ${opponent.name}.`
-        : `You ${team.result === "win" ? "beat" : "trailed"} ${opponent.name} by ${margin}.`;
+        : team.score === opponent.score
+          ? `You ${team.result === "win" ? "won" : "lost"} the tiebreak against ${opponent.name}.`
+          : `You ${team.result === "win" ? "beat" : "trailed"} ${opponent.name} by ${margin}.`;
     card(
       "score",
       "Your final score",
