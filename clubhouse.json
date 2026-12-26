@@ -2,7 +2,7 @@
   "leagueId": "1389372443671420928",
   "season": "2026",
   "week": 15,
-  "checkedAt": "2026-12-25T17:51:20.440Z",
+  "checkedAt": "2026-12-26T16:54:40.426Z",
   "champions": [
     {
       "season": "2025",
@@ -113,6 +113,36 @@
     }
   ],
   "moves": [
+    {
+      "id": "1442493996357136384",
+      "date": "2026-12-26T10:11:18.275Z",
+      "kind": "Free-agent signing",
+      "bid": null,
+      "lines": [
+        [
+          1,
+          [
+            "Added Brian Robinson Jr.",
+            "Dropped Ollie Gordon II"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "1442298620312322048",
+      "date": "2026-12-25T21:14:56.996Z",
+      "kind": "Free-agent signing",
+      "bid": null,
+      "lines": [
+        [
+          8,
+          [
+            "Added Elic Ayomanor",
+            "Dropped Colston Loveland"
+          ]
+        ]
+      ]
+    },
     {
       "id": "1441739614325850112",
       "date": "2026-12-24T08:13:39.583Z",
@@ -259,36 +289,6 @@
           [
             "Added RJ Harvey",
             "Dropped Raheim Sanders"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1439467958526025728",
-      "date": "2026-12-18T01:46:54.635Z",
-      "kind": "Free-agent signing",
-      "bid": null,
-      "lines": [
-        [
-          1,
-          [
-            "Added Tommy Tremble",
-            "Dropped Pat Freiermuth"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1439396479125946368",
-      "date": "2026-12-17T21:02:52.618Z",
-      "kind": "Free-agent signing",
-      "bid": null,
-      "lines": [
-        [
-          6,
-          [
-            "Added Justin Herbert",
-            "Dropped J.J. McCarthy"
           ]
         ]
       ]
