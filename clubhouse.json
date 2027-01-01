@@ -2,7 +2,7 @@
   "leagueId": "1389372443671420928",
   "season": "2026",
   "week": 16,
-  "checkedAt": "2026-12-31T18:53:31.817Z",
+  "checkedAt": "2027-01-01T18:55:57.890Z",
   "champions": [
     {
       "season": "2025",
@@ -113,6 +113,21 @@
     }
   ],
   "moves": [
+    {
+      "id": "1444507734677401600",
+      "date": "2026-12-31T23:33:10.905Z",
+      "kind": "Free-agent signing",
+      "bid": null,
+      "lines": [
+        [
+          4,
+          [
+            "Added Kaelon Black",
+            "Dropped Davante Adams"
+          ]
+        ]
+      ]
+    },
     {
       "id": "1444292355334082560",
       "date": "2026-12-31T09:17:20.467Z",
@@ -274,21 +289,6 @@
           [
             "Added NO defense",
             "Dropped Jakobi Meyers"
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "1441611578863521792",
-      "date": "2026-12-24T08:03:01.856Z",
-      "kind": "Waiver claim",
-      "bid": 0,
-      "lines": [
-        [
-          8,
-          [
-            "Added Jason Myers",
-            "Dropped Drew Stevens"
           ]
         ]
       ]
